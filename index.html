@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot Studio × Power Platform × Agents Toolkit 高度開発 学習書(2026年7月版)</title>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#5a6a7e; --line:#dde4ec; --bg:#f5f7fa; --card:#ffffff;
+    --accent:#0f6cbd; --accent-dark:#0a4a80; --warn-bg:#fff8e6; --warn-line:#e6c34d;
+    --ok-bg:#eef8f0; --ok-line:#5aaa6e; --ng-bg:#fdf0f0; --ng-line:#d47474;
+    --code-bg:#f0f3f7; --unconfirmed:#a05a00;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15px;}
+  header{background:linear-gradient(135deg,#0a3a66,#0f6cbd);color:#fff;padding:36px 24px;}
+  header h1{margin:0 0 8px;font-size:26px;line-height:1.4;}
+  header p{margin:4px 0;opacity:.92;font-size:13.5px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:24px 0;}
+  nav.toc h2{margin:0 0 10px;font-size:16px;color:var(--accent-dark);}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;}
+  nav.toc li{margin:3px 0;font-size:14px;}
+  nav.toc a{color:var(--accent);text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  section.chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin:26px 0;}
+  h2.chapt{font-size:21px;border-left:6px solid var(--accent);padding-left:12px;margin:4px 0 18px;color:var(--accent-dark);}
+  h3{font-size:17px;margin:26px 0 10px;border-bottom:2px solid var(--line);padding-bottom:6px;}
+  h4{font-size:15px;margin:18px 0 8px;color:var(--accent-dark);}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  th{background:#eaf1f8;font-weight:600;}
+  tr:nth-child(even) td{background:#fafcfe;}
+  .tablewrap{overflow-x:auto;}
+  code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:13px;}
+  pre{background:#20293a;color:#e8eef7;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.55;}
+  pre code{background:none;color:inherit;padding:0;}
+  .box{border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14px;}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);}
+  .ok{background:var(--ok-bg);border:1px solid var(--ok-line);}
+  .ng{background:var(--ng-bg);border:1px solid var(--ng-line);}
+  .note{background:#eef4fb;border:1px solid #b9d3ee;}
+  .unconfirmed{color:var(--unconfirmed);font-weight:600;}
+  ul.src{list-style:none;padding:12px 16px;margin:14px 0 4px;background:#f2f6fa;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;font-size:13px;}
+  ul.src li{margin:4px 0;}
+  ul.src li::before{content:"🔗 ";}
+  ul.src a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.src a:hover{text-decoration:underline;}
+  .srctitle{font-weight:700;font-size:12.5px;color:var(--sub);letter-spacing:.06em;}
+  ol.steps{counter-reset:s;padding-left:0;list-style:none;}
+  ol.steps>li{counter-increment:s;position:relative;padding:6px 0 6px 42px;margin:4px 0;}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;margin-right:6px;font-weight:600;}
+  .tag-ms{background:#e3edf7;color:#0a4a80;}
+  .tag-sub{background:#f0e8f7;color:#5a2d82;}
+  .tag-jp{background:#e8f5e9;color:#1e6b2e;}
+  .kv{display:grid;grid-template-columns:200px 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0;font-size:14px;}
+  .kv>div{padding:8px 12px;border-bottom:1px solid var(--line);}
+  .kv>div:nth-child(odd){background:#eaf1f8;font-weight:600;}
+  .kv>div:nth-last-child(-n+2){border-bottom:none;}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:12.5px;}
+  .top{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+  @media(max-width:760px){nav.toc ol{columns:1;} .kv{grid-template-columns:1fr;} .kv>div:nth-child(odd){border-bottom:none;}}
+</style>
+</head>
+<body id="pagetop">
+<header>
+  <h1>Copilot Studio × Power Platform × M365 Agents Toolkit<br>高度開発 学習書</h1>
+  <p>作成日: 2026-07-25 ｜ Web調査(Microsoft公式を主ソース)に基づく自習用テキスト ｜ 全ソースURL付き</p>
+  <p>前提環境: Entra ID認証 / 全従業員 E3 + Microsoft 365 Copilot 有償ライセンス割当済み / 学習用に個人M365テナントで実験可</p>
+</header>
+<div class="wrap">
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ch1">Copilot Studio 仕様網羅(課金・制限・チャネル・認証・DLP・ALM・モデル)</a></li>
+    <li><a href="#ch2">Copilot Studio 高度開発手順(オーケストレーション/フロー/MCP/A2A/公開)</a></li>
+    <li><a href="#ch3">図面・マニュアルの画像表示とソース(引用)制御 ※重要ユースケース</a></li>
+    <li><a href="#ch4">Power Platform 仕様網羅(ライセンス・API制限・Dataverse容量・環境)</a></li>
+    <li><a href="#ch5">Power Platform 高度開発(PCF/Power Fx/フロー実装パターン/AI Builder)</a></li>
+    <li><a href="#ch6">動画コンテンツ作成(Clipchamp / PowerPoint / Stream / Copilot)</a></li>
+    <li><a href="#ch7">M365 Agents Toolkit 高度開発(宣言型/APIプラグイン/カスタムエンジン)</a></li>
+    <li><a href="#ch8">利用者特性(せっかち・正確性重視)への設計マッピング</a></li>
+    <li><a href="#ch9">未確認事項の一覧(要実機検証・要一次資料確認)</a></li>
+  </ol>
+</nav>
+
+<div class="box note">
+<b>この学習書の読み方</b><br>
+・各章末の「ソース」枠に参照元URLを列挙しています(Microsoft公式=主ソース、それ以外=副次ソース)。リンクはすべて新しいタブで開きます。<br>
+・調査で確認できなかった事項は本文中に<span class="unconfirmed">「未確認」</span>と明示し、第9章に集約しています。憶測による記載はありません。<br>
+・Copilot Studio/Power Platformは更新が非常に速い領域です(参照ページの更新日は2026年2月〜7月)。実装前に必ず一次ソースの最新版を確認してください。
+</div>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch1">
+<h2 class="chapt">第1章 Copilot Studio 仕様網羅</h2>
+
+<h3>1-1. ライセンスと課金 — 「Copilot Credits」体系</h3>
+<p><b>2025年9月1日付で課金の共通単位が「メッセージ」から「Copilot Credits(Copilotクレジット)」に改称</b>されました(パック数量・従量課金レートに変更なし)。入手方法は3系統です。</p>
+<ul>
+  <li><b>従量課金メーター</b>(Azureサブスクリプション紐付け): $0.01/クレジット</li>
+  <li><b>プリペイドパック</b>: $200で25,000クレジット/月(公式ブログ記載。日本円は¥29,985/月=公式ja-jp価格ページ)。テナント全体でプール、<b>未使用分の翌月繰越なし</b></li>
+  <li><b>Copilot Credits前払いプラン</b>(1年契約、CCCUプールを製品横断利用、Azureポータル購入)</li>
+</ul>
+<p>利用開始に必要なもの: Copilot Studioユーザーライセンス(無償・要テナント契約)/PPACの「Copilot Studio authors」ロール/M365 Copilotライセンス/試用ライセンス(試用は<b>公開不可</b>)。</p>
+
+<h4>Copilot Credits消費レート表(公式・2026-06-11版)</h4>
+<div class="tablewrap"><table>
+<tr><th>機能</th><th>消費レート</th><th>M365 Copilotライセンス保有ユーザー</th></tr>
+<tr><td>クラシック回答</td><td>1クレジット</td><td><b>無課金(ゼロレート)</b></td></tr>
+<tr><td>生成回答</td><td>2クレジット</td><td><b>無課金</b></td></tr>
+<tr><td>エージェントアクション(トリガー、Deep reasoning、トピック遷移、Computer use含む)</td><td>5クレジット</td><td>無課金(※Computer useは対象外=課金)</td></tr>
+<tr><td>テナントGraphグラウンディング</td><td>10クレジット</td><td><b>無課金</b></td></tr>
+<tr><td>エージェントフローアクション(100アクションあたり)</td><td>13クレジット</td><td>無課金(※「When an agent calls the flow」トリガー経由のみ)</td></tr>
+<tr><td>テキスト・生成AIツール basic(10応答あたり)</td><td>1クレジット</td><td>無課金</td></tr>
+<tr><td>同 standard(10応答あたり)</td><td>15クレジット</td><td>無課金</td></tr>
+<tr><td>同 premium(10応答あたり、10クレジット/1Kトークン)</td><td>100クレジット</td><td>無課金</td></tr>
+<tr><td>コンテンツ処理ツール(1ページあたり)</td><td>8クレジット</td><td>無課金</td></tr>
+<tr><td>音声(Classic / GenAI / Premium GenAI)</td><td>10 / 35 / 75クレジット/分</td><td>(表上はCore agent activity included)</td></tr>
+</table></div>
+
+<div class="box ok">
+<b>貴社前提(全員が有償M365 Copilot保有)での意味</b>: 社内向け(B2E)シナリオで、M365 Copilotライセンスで認証されたユーザーが使う限り、クラシック回答・生成回答・テナントGraphグラウンディング等は<b>追加課金なし</b>で運用できます(フェアユース制限あり・Microsoftが変更権を留保)。エージェントフローも「When an agent calls the flow」トリガー経由なら無課金です。
+</div>
+<div class="box warn">
+<b>注意点</b>: ①推論(reasoning)モデル使用時は「機能レート+premiumツール10クレジット/1Kトークン」の二重メーター課金 ②1応答で複数機能が同時消費される(例: Graphグラウンディング10+生成回答2=12) ③プリペイド容量の<b>125%到達でカスタムエージェントが無効化</b>(エージェントフローは別枠で100%到達時に新規実行のみブロック・月次リセット) ④PPACでエージェント単位の月間消費上限を設定可能。
+</div>
+
+<h3>1-2. クォータ・制限値(Quotas / Limits)</h3>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>エージェントへのメッセージ</td><td>8,000 RPM(有償プラン、Dataverse環境ごと)</td></tr>
+<tr><td>生成AIメッセージのレート</td><td>プリペイドパック数に応じ 50 RPM/1,000 RPH(1-10パック)→最大150パック超で加算。試用・開発者環境は10 RPM/200 RPH。従量課金環境・M365 Copilotユーザーは100 RPM/2,000 RPH</td></tr>
+<tr><td>ナレッジソース</td><td><b>全種類合計500/エージェント</b></td></tr>
+<tr><td>インストラクション(Copilotエージェント向け)</td><td>8,000文字</td></tr>
+<tr><td>ファイルアップロード</td><td>512 MB/ファイル、500ファイルまで(画像はPDF内埋め込みのみ)</td></tr>
+<tr><td>トピック / スキル / トリガーフレーズ</td><td>1,000/エージェント(Dataverse環境。Teams環境は250)/ 100 / 200/トピック</td></tr>
+<tr><td>コネクタペイロード</td><td>5 MB(GCCは450 KB)</td></tr>
+<tr><td>SharePointサイトURL(生成オーケストレーション時)</td><td>最大25(モダンページのみ。DOC(X)/PPT(X)/PDF対応)</td></tr>
+<tr><td>SharePointファイルサイズ</td><td>メーカーがM365 Copilotライセンスなし: 7 MB未満。テナント内にM365 Copilotライセンス+テナントGraphグラウンディング有効: <b>200 MB</b>(PDF/PPTX/DOCXは512MB)</td></tr>
+<tr><td>SharePointリスト</td><td>最大15リスト・合計120,000行(1リスト35,000行)、クエリは先頭2,048行、ルックアップ列12以下</td></tr>
+<tr><td>OneDrive/SharePointアップロード型</td><td>1ソース最大1,000ファイル・50フォルダ・10階層、同期4〜6時間。<b>機密度ラベル(Confidential等)付き・パスワード保護文書はインデックス不可</b></td></tr>
+<tr><td>Dataverseナレッジ</td><td>最大2ソース/エージェント、15テーブル/ソース(クラシック時)</td></tr>
+<tr><td>Teamsプランのセッション</td><td>1ユーザー24時間あたり10セッション(全エージェント横断)</td></tr>
+</table></div>
+<p>「セッション」の時間・ターン数による厳密な課金定義値は取得ページに記載なし=<span class="unconfirmed">未確認</span>(公開ページには「多くのチャネルで非アクティブ30分でセッション終了」と記載)。</p>
+
+<h3>1-3. 対応チャネルと機能差</h3>
+<p>対応チャネル: <b>Teams + Microsoft 365 Copilot</b> / SharePoint / WhatsApp / デモWebサイト / カスタムWebサイト / モバイルアプリ(Direct Line) / Facebook / Azure Bot Serviceチャネル(Slack、Telegram、Line等) / Omnichannel(D365 Customer Service)。2025年9月からClient SDKでAndroid/iOS/Windowsネイティブアプリ埋め込みも可能。</p>
+<ul>
+<li>複数選択肢の表示: Webは制限なし、<b>Teamsは最大6</b>(ヒーローカード)、Facebookは13</li>
+<li>Markdown: Web完全対応、Teams/Facebook/Omnichannelは部分対応</li>
+<li><b>添付ファイル送信は全チャネル不可</b>(スキル経由の処理を除く)</li>
+<li>公開(Publish)は全チャネル一括反映。新コンテンツはセッション更新後に有効(最大1時間遅延)</li>
+</ul>
+
+<h3>1-4. 認証方式(3方式)</h3>
+<div class="tablewrap"><table>
+<tr><th>方式</th><th>内容・制約</th></tr>
+<tr><td>No authentication</td><td>リンクを知る誰でも会話可。公開情報のみ。PPACのデータポリシーで認証必須化されている場合は選択不可</td></tr>
+<tr><td><b>Authenticate with Microsoft(既定)</b></td><td>Entra ID認証を自動構成。<b>Teams + M365チャネル(+ネイティブ/カスタムアプリ)専用</b>。Teams内では再サインイン不要。使える変数は <code>User.ID</code>/<code>User.DisplayName</code> のみ(<code>User.AccessToken</code>不可)。共有によるアクセス制御可</td></tr>
+<tr><td>Authenticate manually</td><td>Entra ID V2(フェデレーション資格情報/証明書/シークレット)、汎用OAuth2対応。<code>User.AccessToken</code>/<code>User.IsLoggedIn</code>利用可。SSO構成可(Token exchange URL)</td></tr>
+</table></div>
+<p>認証変更は公開(Publish)後に反映。Entra ID認証エージェントはPower BIレポートへのiframe埋め込み不可。</p>
+
+<h3>1-5. DLP・ガバナンス(PPAC)</h3>
+<p>設定場所: <b>Power Platform管理センター &gt; Security &gt; Data and privacy &gt; Data policy</b>。<b>2025年初頭からDLP強制は全テナント有効・エージェント単位の適用除外は廃止</b>(MC973179)。違反時は公開ボタン無効化+エラーバナーのリアルタイム強制。主なCopilot Studio統制用コネクタ:</p>
+<ul>
+<li><b>Chat without Microsoft Entra ID authentication in Copilot Studio</b> → 認証なしエージェントの公開禁止(=認証必須化)</li>
+<li><b>Knowledge source with SharePoint and OneDrive / public websites / documents</b> → ナレッジ種別の禁止(エンドポイントフィルタリングで個別許可/拒否も可)</li>
+<li><b>HTTP</b> → HTTPリクエストノード禁止、各チャネルコネクタ → チャネル別公開禁止、<b>Skills with Copilot Studio</b> → スキル禁止</li>
+<li>Power Platformコネクタのブロックは<b>MCPサーバーのツールも連動してブロック</b></li>
+</ul>
+<p>M365側では<b>Copilot Control System (CCS)</b>(Microsoft 365管理センター)でエージェントの承認・ブロック・展開・ピン留めを管理。</p>
+
+<h3>1-6. 環境・ソリューション・ALM</h3>
+<ul>
+<li>環境間移行は<b>ソリューション(Dataverse)</b>で実施(System Customizer以上のロール必要)。開発=アンマネージド、配布先=マネージドが原則(マネージドはエクスポート不可)</li>
+<li>移行されないもの: Conversation ID、環境ID、ノードコメント、アイコン、チャネル詳細。<b>OneDrive/アップロード型SharePoint/Salesforce等のナレッジはALM非対応</b>(インポート後の自動再処理なし)</li>
+<li>カスタムコネクタは<b>先に</b>インポート→接続参照+エージェントソリューションの順。インポート後は<b>認証の再構成と再公開が必須</b></li>
+<li>トピック名にピリオド(.)があるとエクスポート不可。大規模(トピック250超)はクラシックエクスポート推奨</li>
+</ul>
+
+<h3>1-7. AIモデルとDeep reasoning</h3>
+<ul>
+<li><b>既定: GPT-4.1</b>(GPT-4oは2025年10月末退役)。GA: GPT-5 Chat、GPT-5.5 Chat、Claude Sonnet 4.6/Opus 4.6/4.7、Claude Sonnet 5(新エクスペリエンス専用)。プレビュー/実験: GPT-5 Reasoning(Deep)、GPT-5 Auto、Grok 4.1 Fast、Mistral Medium 3.5 ほか</li>
+<li>モデルタグ: General(速度・コスト)/Deep(多段推論)/Auto(動的ルーティング)。切替はエージェントの「Overview」ページ &gt; Modelドロップダウン</li>
+<li><b>日本リージョンはGPT-5系・Claude系がcross-geo(リージョン外処理)扱い</b>。PPACの「Move data across regions」設定が必要。外部モデル(Anthropic/xAI/Mistral)は<b>PPACでの外部モデル有効化+M365管理センターでのプロバイダー(サブプロセッサ)接続許可の2段階</b></li>
+<li><b>Deep reasoning(プレビュー)</b>: 対応地域は<b>米国とEUのみ(英国除く)</b>、Azure OpenAI o3使用、データレジデンシーのコミットなし。インストラクション内のキーワード「reason」で明示適用可</li>
+</ul>
+
+<h3>1-8. データレジデンシー・監査ログ</h3>
+<ul>
+<li>環境作成時のAzure地理的ロケーションに保存。<b>日本はJapan East(東京・埼玉)/Japan West(大阪)</b>で対応。エージェントの会話ログは<b>エンドユーザーのExchangeメールボックスのリージョン</b>にM365データレジデンシー条件で保存</li>
+<li>監査(Microsoft Purview): 管理アクティビティの収集は<b>全テナント既定有効・無効化不可</b>。BotCreate/BotPublish/CopilotInteraction等を記録。Audit画面はスレッドIDのみで、<b>会話本文はDSPM for AIで参照</b>。本文保持を止めるには「Copilot Experiences」に保持0日のポリシーを作成</li>
+<li>Entra Agent ID付きエージェントは認証アクティビティがEntra管理センターにも記録(2026年5月に自動作成が案内)</li>
+</ul>
+
+<h3>1-9. Copilot Chat(無償)と M365 Copilot(有償)の違い</h3>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>Copilot Chat(無償・課金なし)</th><th>Copilot Chat(従量課金有効)</th><th>M365 Copilot(有償)</th></tr>
+<tr><td>利用できるエージェント</td><td>インストラクション+公開Webグラウンディングの宣言型のみ</td><td>宣言型+カスタム。Graphグラウンディング可</td><td>全エージェント(自律型まで)</td></tr>
+<tr><td>テナントデータ(SharePoint/Graph)</td><td>不可</td><td>可(メーター課金・既定オフ)</td><td>可</td></tr>
+<tr><td>課金</td><td>なし</td><td>Copilot Credits消費</td><td><b>主要機能ゼロレート(無課金)</b></td></tr>
+</table></div>
+
+<h3>1-10. 最新リリースノート要点(2025後半〜2026)</h3>
+<ul>
+<li><b>2026年6月</b>: 新エージェントエクスペリエンス/スキル(再利用可能)/メモリ(ユーザー別永続コンテキスト)/Claude Sonnet 5・GPT-5.5 Chat GA</li>
+<li><b>2026年5月</b>: Computer use GA/M365 Copilotノード/非同期フロー応答(2分制限超え可)/Entra Agent ID自動作成(プレビュー)</li>
+<li><b>2026年4月</b>: リアルタイム音声(プレビュー)/エージェント評価のREST API/<b>A2A(agent-to-agent)プロトコルGA</b></li>
+<li><b>2026年3月</b>: エージェント評価GA・マルチターンテスト/GPT-5・Claude系グローバルGA</li>
+<li><b>2025年9-12月</b>: GPT-4o退役→GPT-4.1既定/MCPサーバー対応/Client SDK/コードインタープリター(プレビュー)/マルチエージェントオーケストレーション</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第1章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener">Copilot Studio licensing | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">Billing rates and management | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas" target="_blank" rel="noopener">Quotas and limits | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels" target="_blank" rel="noopener">Key concepts - Publish and deploy your agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication" target="_blank" rel="noopener">Configure user authentication | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention" target="_blank" rel="noopener">Configure data policies for agents | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/agent-essentials/m365-agents-admin-guide" target="_blank" rel="noopener">Agents admin guide for Microsoft 365 | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export" target="_blank" rel="noopener">Export and import agents using solutions | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model" target="_blank" rel="noopener">Select a primary AI model for your agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-reasoning-models" target="_blank" rel="noopener">Add a deep reasoning model for complex tasks (preview) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location" target="_blank" rel="noopener">Data locations in Copilot Studio | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/geo-data-residency" target="_blank" rel="noopener">Geographic data residency in Copilot Studio | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-logging-copilot-studio" target="_blank" rel="noopener">View audit logs for admins, makers, and users | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new" target="_blank" rel="noopener">What's new in Copilot Studio | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/enabling-agents-in-microsoft-365-copilot-chat/" target="_blank" rel="noopener">Enabling agents in Microsoft 365 Copilot Chat | Microsoft Copilot Blog</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch2">
+<h2 class="chapt">第2章 Copilot Studio 高度開発手順</h2>
+
+<h3>2-1. 生成オーケストレーション(Generative Orchestration)</h3>
+<p>新規エージェントの既定モード。クラシック(トリガーフレーズ一致)と異なり、エージェントが<b>ツール/ナレッジ/トピック/他エージェントを「説明文(description)」に基づいて自律選択</b>します。</p>
+<h4>有効化手順</h4>
+<ol class="steps">
+<li>エージェントの <b>Settings</b> ページを開く</li>
+<li><b>Generative AI</b> セクション &gt; <b>Orchestration</b> で「Use generative AI orchestration for your agent's responses?」を <b>Yes</b> にする</li>
+</ol>
+<h4>クラシックとの動作差(公式比較の要点)</h4>
+<div class="tablewrap"><table>
+<tr><th>観点</th><th>生成オーケストレーション</th><th>クラシック</th></tr>
+<tr><td>トピック選択</td><td>説明文ベースで自律選択</td><td>トリガーフレーズ一致</td></tr>
+<tr><td>ツール</td><td>オーケストレーターが自律呼び出し</td><td>トピック内から明示呼び出しのみ</td></tr>
+<tr><td>ナレッジ</td><td>プロアクティブ検索</td><td>フォールバック(Conversational boosting)</td></tr>
+<tr><td>複数インテント</td><td>複数トピック/ツールの連鎖実行可</td><td>単一トピックのみ</td></tr>
+<tr><td>不足入力</td><td>質問を自動生成</td><td>Questionノードを手動作成</td></tr>
+</table></div>
+<h4>設計の要点(公式ガイダンス)</h4>
+<ul>
+<li>選択精度は「名前+説明文+入出力パラメータ名」で決まる。説明文は能動態・現在時制・1〜2文で、<b>「できないこと」も書く</b>(例:「今日の天気を返す。明日の予報は返さない」)</li>
+<li>トピックの最終応答はMessageノードで送らず<b>出力変数として返す</b>と、オーケストレーターが文脈を踏まえて応答を合成できる</li>
+<li>テスト時は<b>アクティビティマップ</b>でオーケストレーターの計画(どのトピック/ツールを呼んだか)を追跡</li>
+<li><b>End all topics</b>ノードで実行中プランを中断、<b>AI response generated / Plan complete</b>トリガーで応答生成時・完了時の挙動を制御可能</li>
+</ul>
+<h4>インストラクションの書き方(公式ガイダンス)</h4>
+<ul>
+<li>用途は「ツール・ナレッジ選択の補助」「ツール入力の充填」「応答生成の制御」の3つ。ツール一覧の再記述は不要</li>
+<li><b><code>/</code> を入力すると特定のツール・トピック・変数・Power Fx式をインストラクション内に正確参照できる</b>。ツール名は完全一致で記載</li>
+<li>番号付きリスト+Markdownで構造化。「Constraints(制約)/Response format(応答形式)/Guidance(誘導)」の3部構成が公式例</li>
+<li>条件は when/if/ensure、データ取得は get/retrieve/use などの動詞を推奨</li>
+<li>できないこと: 既定フォールバックメッセージの変更(Fallbackトピック編集で対応)、Adaptive Cardの起動制御、検索リトリーバルロジックの変更、多言語対応の保証</li>
+<li>自律エージェントではトリガーごとにインストラクションを持てる。プロンプトインジェクション対策として<b>ツールの使用条件・パラメータ制限(例: 送信先メールを固定リストに限定)を明記</b>することが公式に推奨</li>
+</ul>
+<div class="box warn"><b>既知の制限</b>: カスタムエンティティ(closed list・regex)はツール・トピックの入力パラメータに未対応/Conversational boostingのカスタマイズは使われない/ナレッジ内ハイパーリンクはプレーンテキスト化される/会話履歴の参照量に上限あり。</div>
+
+<h3>2-2. エンティティ・変数・条件分岐の高度な使い方</h3>
+<h4>カスタムエンティティ作成手順</h4>
+<ol class="steps">
+<li>Settings &gt; <b>Entities</b> &gt; <b>Add an entity</b> &gt; <b>New entity</b></li>
+<li><b>Closed list</b>(選択リスト)か <b>Regular expression(regex)</b> を選択</li>
+<li>Closed list: 値ごとに<b>Synonyms(同義語)</b>を設定。<b>Smart matching</b>をONにするとファジー一致・スペル自動補正・意味的拡張が働く。値はテキストファイル(最大3MB、「値|同義語」形式)で一括登録可</li>
+<li>Regex: .NET構文(NLU/CLU)またはJavaScript構文(NLU+)。既定は大文字小文字区別、<code>(?i)</code>で無視。<code>|</code>で新旧の型式番号パターンなどを連結可</li>
+</ol>
+<h4>高度パターン</h4>
+<ul>
+<li><b>メタデータ公開</b>: Questionノードのエンティティ認識プロパティで Include metadata をONにすると <code>X.Literal</code>(発話そのまま)/<code>X.Value</code>(正規化値)/<code>X.ConfidenceScore</code>(信頼度)が使え、信頼度による「受理/確認/再質問」の分岐が組める</li>
+<li><b>複数値の受理</b>: 複数値許可でtable型になり、Loop through a listノードで反復。<code>Concat(Topic.Var1, Text(Value), ",")</code> などPower Fx変換可</li>
+<li><b>プロアクティブスロットフィリング</b>: 一度の発話から複数エンティティを同時充填し該当Questionノードを自動スキップ(ノード単位で「Ask every time」にすれば常に質問)</li>
+<li><b>オープンリストエンティティ(動的リスト)</b>: 実行時にDataverse等からtable型変数で選択肢を投入(最大100件)。同義語は {DisplayName, Synonyms[]} のレコード形式</li>
+<li><b>One of multiple entities</b>: 1つのQuestionノードで最大5エンティティのいずれかを受理(例: 機番または電話番号または「わからない」)し、record型変数のis not Blankで分岐</li>
+<li><b>ナレッジURLの動的化</b>: SharePoint/公開WebのURL欄に <code>{variable}</code> を挿入し、Power Fxの <code>LookUp</code> テーブルで製品名→URLパスをマッピングする公式例あり(製品別・環境別ルーティング)</li>
+</ul>
+
+<h3>2-3. エージェントフロー(Agent Flows)</h3>
+<h4>自然言語での作成手順</h4>
+<ol class="steps">
+<li>ナビゲーションの <b>Flows</b> からWorkflowsページへ(注: この機能はAnthropicモデルを使用し、PPACでの外部モデル有効化が前提)</li>
+<li>Copilotチャットパネルに「When X happens, do Y」形式でトリガー/コネクタ/アクション/条件を日常語で記述</li>
+<li>提示されたフロー計画をチャットで修正(「Generalではなく Announcementsチャネルに」等)</li>
+<li>確定するとCopilotが接続・パラメータ込みで構築 → <b>Save</b> でフローデザイナーが開く(以後の編集はデザイナーのみ)</li>
+<li>デザイナーでテスト・公開</li>
+</ol>
+<h4>エージェントのツールとして追加できる必須条件(公式)</h4>
+<ol class="steps">
+<li>トリガーが「<b>When an agent calls the flow</b>」であること</li>
+<li>「<b>Respond to the agent</b>」アクションを持つこと</li>
+<li>Respond to the agentの設定で「<b>非同期応答(Asynchronous response)をオフ</b>」(リアルタイム応答)にすること</li>
+<li>フローが<b>公開済み</b>であること</li>
+<li><b>100秒のアクション制限内</b>に応答すること(2026年5月に「非同期フロー応答」で2分制限超えの選択肢も追加)</li>
+</ol>
+<h4>追加手順(エージェントレベル)</h4>
+<ol class="steps">
+<li>Copilot Studio &gt; Agents &gt; 対象エージェント &gt; <b>Tools</b> ページ &gt; <b>Add a tool</b></li>
+<li>種類で <b>Flow</b> を選択(一覧に出ない場合は上記条件を確認)</li>
+<li><b>Add and configure</b> &gt; 説明文(オーケストレーターの呼び出し判断の鍵)を編集 &gt; Save</li>
+<li>トピックレベルで使う場合はトピック編集画面の「ノード追加 &gt; Add a tool」から(そのトピック内限定)</li>
+</ol>
+<p>エージェントがフローから<b>1アクションで受け取れるデータは最大1MB</b>。入出力スキーマの不一致は<code>FlowActionBadRequest</code>エラーになる(公式トラブルシューティングあり)。返せるデータ型の正確な現行一覧は<span class="unconfirmed">未確認</span>(該当公式ページがリダイレクトされ全文未取得)。</p>
+
+<h3>2-4. ナレッジソースの設定と精度チューニング</h3>
+<div class="tablewrap"><table>
+<tr><th>ソース</th><th>検索方式</th><th>生成モードの上限</th><th>認証</th></tr>
+<tr><td>公開Web</td><td>Bing検索(指定サイトのみ)</td><td>25サイト</td><td>不要</td></tr>
+<tr><td>ドキュメント(アップロード)</td><td>Dataverseにチャンク化+ベクトル索引</td><td>全ドキュメント(25件フィルタの対象外)</td><td>不要</td></tr>
+<tr><td>SharePoint</td><td>GraphSearch</td><td>25 URL</td><td>利用者のEntra ID認証</td></tr>
+<tr><td>Dataverse</td><td>Dataverse内RAG</td><td>無制限</td><td>利用者のEntra ID認証</td></tr>
+<tr><td>Copilotコネクタ(旧Graphコネクタ)</td><td>Microsoft Search索引</td><td>無制限</td><td>利用者のEntra ID認証</td></tr>
+</table></div>
+<p>ナレッジソースが25を超えると内部GPTモデルが<b>説明文に基づき検索対象を絞り込む</b>ため、説明文の品質が精度に直結します。</p>
+<h4>精度チューニングの主要手段(7つ)</h4>
+<ol>
+<li><b>Tenant graph grounding with semantic search</b>(Generative AI設定): セマンティック索引で精度・文脈量を向上。テナント内に1つ以上のM365 Copilotライセンスが必要、認証は「Authenticate with Microsoft」限定、Copilot Credits消費あり。有効時はSharePointで最大200MB(PDF/PPTX/DOCXは512MB)対応</li>
+<li><b>SharePointフィルタ</b>(Knowledge &gt; ソースの… &gt; Edit &gt; Advanced settings): Title/Author/Modified by/Modified on による包含・除外(例: 直近6か月更新分のみ)</li>
+<li><b>Allow ungrounded responses をOFF</b>: ナレッジ/ツール未使用ターンの応答をブロック(引用付き回答のみ許可)。引用が付かず正答が抑止される場合があるため「必ず出典の本文内引用を付ける」というインストラクション追加が公式推奨</li>
+<li><b>Web Search / Use general knowledge をOFF</b>: 指定ナレッジで見つからない場合は「no response」となり閉域回答を徹底</li>
+<li>モデレーションレベル(Lowest〜Highest、既定High)はエージェント/トピック/プロンプトの3階層(トピック優先)</li>
+<li><b>Official source指定</b>(検証済みソースの直接利用)は<b>生成オーケストレーションと非互換</b>(クラシックのみ)</li>
+<li>分析ページの「Generated answer rate and quality」等でナレッジソース別の改善サイクルを回す</li>
+</ol>
+
+<h3>2-5. HTTP要求・カスタムコネクタ</h3>
+<h4>HTTP Requestノード(トピック内から外部REST API呼び出し)</h4>
+<ol class="steps">
+<li>ノード追加 &gt; <b>Advanced</b> &gt; <b>Send HTTP request</b></li>
+<li>URL入力、Method選択(GET/POST/PATCH/PUT/DELETE)</li>
+<li><b>Headers and body &gt; Edit</b> でヘッダー追加(例: <code>Authorization: Bearer &lt;token&gt;</code>)。BodyはJSON Content(Power Fx式で動的生成可)等</li>
+<li><b>Response data type &gt; From Sample Data &gt; Get schema from sample JSON</b> にサンプル応答を貼ると変数スキーマが自動生成され、IntelliSense付きで参照可能</li>
+<li><b>Save user response as</b> で応答格納変数を指定</li>
+<li>エラー処理: 既定はRaise an error(On Errorシステムトピック起動)。<b>Continue on error</b>にするとステータスコードとエラーボディを変数に格納して継続(Any型のためParse valueノードでrecord化)。Request timeout既定30秒</li>
+</ol>
+<p><b>カスタムコネクタ</b>: Tools &gt; Add a tool &gt; New tool &gt; Custom connector からPower Appsに遷移し、New custom connector &gt; Import OpenAPI file でOpenAPI定義から作成。</p>
+
+<h3>2-6. MCP(Model Context Protocol)— GA済み</h3>
+<p>MCPはCopilot Studioで<b>一般提供(GA)</b>。コネクタ基盤上で動作するためVNet統合・DLP・複数認証などの統制が適用されます。トランスポートは<b>Streamable HTTPのみ対応</b>(SSEは2025年8月以降非サポート)。</p>
+<h4>MCPオンボーディングウィザードでの接続手順</h4>
+<ol class="steps">
+<li>エージェントの <b>Tools</b> ページ &gt; <b>Add a tool</b></li>
+<li><b>New tool</b> &gt; <b>Model Context Protocol</b> を選択(ウィザード起動)</li>
+<li><b>Server name / Server description / Server URL</b> を入力(説明文はオーケストレーターの呼び出し判断に使用)</li>
+<li>認証タイプを選択: None / API key(Header or Query) / OAuth 2.0(Dynamic discovery=DCR対応で最簡 / Dynamic=Authorization URL・Token URL手入力 / Manual=Client ID・シークレット等+コールバックURLをIdP側に追加)</li>
+<li><b>Create</b> &gt; Add toolダイアログで接続を作成 &gt; <b>Add to agent</b></li>
+</ol>
+<p>Power Apps経由のカスタムコネクタ方式では、OpenAPI仕様(swagger 2.0)に <code>x-ms-agentic-protocol: mcp-streamable-1.0</code> を記載してインポートします(公式サンプルあり)。</p>
+
+<h3>2-7. マルチエージェント / A2A(Agent2Agent)</h3>
+<h4>2形態の使い分け(公式ガイダンス)</h4>
+<ul>
+<li><b>インラインエージェント(子エージェント)</b>: 同一エージェント内の再利用ワークフロー。親と文脈を共有しデータ受け渡しが容易</li>
+<li><b>接続エージェント(Connected agents)</b>: 独立公開された別エージェントに委任。独自のオーケストレーション・ツール・ナレッジを持ち、モジュール化・プラン上限回避に有効。既定で会話履歴が引き継がれる</li>
+<li><b>分離の判断基準</b>: 独自のツール群/異なるガバナンス/複数親からの再利用、のいずれかがなければ分離しない(まず1エージェントで開始)</li>
+</ul>
+<h4>マルチエージェント設計の公式ベストプラクティス(9項目要約)</h4>
+<ol>
+<li>ユーザーへ応答するのは親のみ(単一応答原則)</li>
+<li>サブエージェントのインストラクションに「サブエージェントである」ことと「ユーザーへ直接返信禁止」を明記</li>
+<li>MUST/NEVER等の強い指示語を使う</li>
+<li>サブエージェントごとにナレッジソースを重複なく1つずつ割当</li>
+<li>説明文を正確・相互排他的に</li>
+<li>親に「起動→待機→統合→単一応答」のパターンを明記</li>
+<li>委任タスク内にも「直接返信禁止」を再掲</li>
+<li>ドメイン外クエリでテスト</li>
+<li>フォローアップが必要なら inform でなく ask を使う</li>
+</ol>
+<h4>A2A接続手順(2026年4月GA)</h4>
+<ol class="steps">
+<li>メインエージェントの <b>Agents</b> ページ &gt; <b>Add an agent</b></li>
+<li><b>Connect to an external agent</b> &gt; <b>Agent2Agent</b></li>
+<li>エンドポイントURLを入力(agent cardのURLではなく通信エンドポイント。<code>.well-known/agent.json</code> に有効なagent cardがあれば名前・説明が自動取得)</li>
+<li>認証を選択: None / API key / OAuth 2.0</li>
+<li><b>Create</b> &gt; 接続を選択または新規作成 &gt; <b>Add and configure</b></li>
+</ol>
+<p>接続可能な相手: 別のCopilot Studioエージェント/Microsoft Foundryエージェント/Fabric Data agent/M365 Agents SDKエージェント/A2A対応外部エージェント。A2Aメッセージには<code>contextId</code>・ロケール・<b>全会話履歴</b>が含まれます。2026年5月の新オーケストレーションレイヤーで「評価性能約20%向上・純トークン使用量50%削減」と公式発表。</p>
+
+<h3>2-8. M365 Copilot Chatへの公開(Publish)手順</h3>
+<ol class="steps">
+<li>エージェントを少なくとも1回 <b>Publish</b>(公開は全チャネル共通に反映)</li>
+<li>上部メニュー <b>Channels</b> &gt; <b>Teams and Microsoft 365 Copilot</b> タイルを選択</li>
+<li><b>Make agent available in Microsoft 365 Copilot</b> にチェック &gt; <b>Add channel</b></li>
+<li><b>Edit details</b> でアイコン・色・説明・開発者名・プライバシーステートメント等を設定</li>
+<li>自分でインストール: <b>See agent in Teams</b> &gt; Add。M365 Copilot側では入力欄に <b>@</b> を入力してエージェントを選択</li>
+<li>組織展開: Availability options &gt; <b>Show to everyone in my org</b> &gt; <b>Submit for admin approval</b> → Teams管理センターで承認 → 「Built for your org」(Teams)/「Built by your org」(M365 Agent Store)に掲載。<b>承認後のコンテンツ更新は再承認不要</b>(アイコン・説明等の変更のみ再承認)</li>
+<li>Teamsアプリセットアップポリシーで自動インストール・ピン留め可</li>
+</ol>
+<div class="box warn"><b>M365 Copilotチャネルの制限(公式)</b>: Conversation Startトピック非対応(挨拶不可、サジェストプロンプトで代替)/Basicカード・動画・Imageメッセージ非対応(ContentFilteredエラー。<b>画像はAdaptive Cardで表示可</b>→第3章)/音声・有人引き継ぎ・Action.Execute付きAdaptive Card非対応/グループチャット・チャネルではSharePoint等の認証必須ナレッジ使用不可(1:1のみ)/引用は最大20件・タイトル約80字・スニペット約480字。</div>
+
+<h3>2-9. 実企業の高度活用事例</h3>
+<ul>
+<li><b>AGCO</b>(農業機械製造・従業員1万人以上): 約900名→約2,000名の「メーカー」コミュニティで数百個のエージェントを本番稼働。品質レビューを「週単位から約1時間」に短縮。品質管理・サプライヤー契約・農学ナレッジの各エージェント</li>
+<li><b>コニカミノルタ</b>(日本・パートナー事例): 旧チャットボット「リテラ」をCopilot Studioで再構築。半年で約2,500件対応・3.6人月削減、IT部門負荷最大50%減、全804件中約23%を自動対応(2025年5月時点)</li>
+<li><b>mobilezone</b>(通信): Copilot Studio+Dynamics 365+<b>MCPサーバー</b>でサービスデリバリーを近代化(MCP実活用事例)</li>
+<li><b>Microsoft自社</b>: Microsoft.comの「Ask Microsoft」エージェントで遅延最大61%減・人へのエスカレーション最大70%減</li>
+<li>保守サービス業(空調メンテ等)に直接該当する公式個票事例は<span class="unconfirmed">未確認</span>(最も近いのは製造業のAGCO・Grupo Bimbo、フィールド寄りではmobilezone)</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第2章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions" target="_blank" rel="noopener">Orchestrate agent behavior with generative AI | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance" target="_blank" rel="noopener">Configure high-quality instructions for generative orchestration | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-orchestration" target="_blank" rel="noopener">Apply generative orchestration capabilities (guidance) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-entities-slot-filling" target="_blank" rel="noopener">Use entities and slot filling in agents | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent" target="_blank" rel="noopener">Add an agent flow as a tool to an agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-nl" target="_blank" rel="noopener">Build an agent flow with natural language | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-faqs" target="_blank" rel="noopener">Agent flows FAQ | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/channels/agent-flow-action-bad-request" target="_blank" rel="noopener">FlowActionBadRequest Error Fix for Agents | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio" target="_blank" rel="noopener">Knowledge sources summary | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint" target="_blank" rel="noopener">Add SharePoint as a knowledge source | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-http-node" target="_blank" rel="noopener">Make HTTP requests | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent" target="_blank" rel="noopener">Connect your agent to an existing MCP server | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/model-context-protocol-mcp-is-now-generally-available-in-microsoft-copilot-studio/" target="_blank" rel="noopener">MCP is now generally available in Copilot Studio | Microsoft Copilot Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">Multi-agent orchestration patterns and best practices | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-agent-to-agent" target="_blank" rel="noopener">Connect to an agent over the Agent2Agent (A2A) protocol | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/multi-agent-orchestration-maker-controls-and-more-microsoft-copilot-studio-announcements-at-microsoft-build-2025/" target="_blank" rel="noopener">Multi-agent orchestration announcements at Build 2025 | Microsoft Copilot Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/new-and-improved-computer-using-agents-a-new-workflows-experience-and-real-time-voice-experiences/" target="_blank" rel="noopener">What's new in Copilot Studio: May 2026 updates | Microsoft Copilot Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams" target="_blank" rel="noopener">Connect and configure an agent for Teams and Microsoft 365 Copilot | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en/customers/story/26836-agco-corp-word" target="_blank" rel="noopener">AGCO scales employee-built AI agents with Copilot Studio | Microsoft Customer Stories</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/adoption-case-studies" target="_blank" rel="noopener">Copilot Studio real-world transformation stories(事例ハブ) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en/customers/story/26166-microsoft-microsoft-copilot-studio" target="_blank" rel="noopener">Microsoft uses Copilot Studio to reshape customer experience | Microsoft Customer Stories</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://www.comture.com/casestudy/groupware/copilot-konicaminolta.html" target="_blank" rel="noopener">コニカミノルタ Copilot Studio導入事例 | コムチュア</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch3">
+<h2 class="chapt">第3章 図面・マニュアルの画像表示とソース(引用)制御</h2>
+
+<div class="box note">
+<b>先に結論(4点)</b><br>
+1. <b>ナレッジ(RAG)経由で回答の中に画像を自動表示させる機能は存在しない</b>。ナレッジはテキスト(+PDF埋め込み画像のalt-text)のみをインデックスし、回答は文章+引用リンクになる。画像を回答に出すには<b>トピック内のメッセージノード(Adaptive Card)で明示的に出す</b>必要がある。<br>
+2. <b>M365 Copilot Chatチャネルでは「Image」メッセージ・Basic card・動画はContentFilteredエラーで表示されないが、Adaptive Cardによる画像表示は可能</b>(公式に明記)。図面表示はAdaptive Card一択。<br>
+3. SharePoint上の画像はURL直リンクでは認証の壁で表示されない。<b>SharePointコネクタ「Get file properties」で取得できる署名付きサムネイルURL(期限付き)を実行時に取得してAdaptive Cardに渡す</b>のが実務上の定石(コミュニティ確立パターン)。<br>
+4. <b>引用(citation)の表示順序を直接制御する公式機能はない</b>。制御手段は「generative answersノードのソース絞り込み」「ナレッジ説明文による誘導」「インストラクションでの引用強制」の3系統。
+</div>
+
+<h3>3-1. Adaptive Cardによる画像表示手順</h3>
+<ol class="steps">
+<li>トピックを開き、ノード追加 → <b>「メッセージを送信する(Send a message)」</b></li>
+<li>ノードのメニューバーで <b>「追加」→「アダプティブカード」</b></li>
+<li><b>「アダプティブカードのプロパティ」→「アダプティブカードを編集」</b>でデザイナーを開く</li>
+<li>カードペイロードエディタにJSONを記述して保存(プレビュー表示される)</li>
+<li>変数を使う場合はプロパティで「Formula」に切り替え、Power Fxで <code>Topic.ThumbnailUrl</code> 等を埋め込む(generative answersの回答をカードに載せる公式手順あり)</li>
+</ol>
+<h4>JSONサンプル(図面+図番号+原本リンク)</h4>
+<pre><code>{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "text": "図3-2: 室外機 冷媒配管系統図",
+      "weight": "Bolder", "size": "Medium", "wrap": true },
+    { "type": "Image",
+      "url": "https://（実行時に取得した署名付きサムネイルURL）",
+      "altText": "室外機冷媒配管系統図", "size": "Stretch" },
+    { "type": "TextBlock", "text": "出典: 施工マニュアル 2026年版 p.45",
+      "isSubtle": true, "wrap": true }
+  ],
+  "actions": [
+    { "type": "Action.OpenUrl", "title": "マニュアル原本を開く",
+      "url": "https://contoso.sharepoint.com/sites/manuals/manual2026.pdf" }
+  ]
+}</code></pre>
+<div class="box warn"><b>スキーマバージョン注意</b>: Copilot Studioは1.6まで対応だが<b>Teamsは1.5まで</b>(ライブチャットウィジェットも1.5)。1.6のカードはテストチャットでのみレンダリング。<b>Teams/M365向けは1.5で作るのが安全</b>。M365 CopilotチャネルはAction.Execute非対応。</div>
+
+<h3>3-2. SharePoint画像の認証問題と解決パターン</h3>
+<p>SharePoint内画像のURLをそのままカードに貼っても、<b>チャットUIが画像を取得する際に委任認証の仕組みがないため表示されません</b>(公式のSend a messageドキュメントも画像は「publicly accessible」なURLを要求)。</p>
+<h4>実務上の定石: SharePointサムネイルURL方式(コミュニティ確立・公式ドキュメント未記載)</h4>
+<ol class="steps">
+<li>トピックにSharePointコネクタの <b>「Get file properties(ファイルのプロパティの取得)」</b> アクションを追加</li>
+<li>サイトアドレス・ライブラリ名・ファイルIDを指定</li>
+<li>出力 <code>Topic.GetFileItem.{Thumbnail}.Large</code> からサムネイルURLを取得</li>
+<li>Adaptive CardのImage要素にそのURLを埋め込む(Formula/Power Fx)</li>
+<li>テストで表示確認</li>
+</ol>
+<div class="box warn">このサムネイルURLは<b>署名付きアクセストークンを含むため追加ログイン不要で表示できるが有効期限がある</b>(コミュニティ記事では約5時間で失効と記載。正確な期限は公式仕様として<span class="unconfirmed">未確認</span>)。したがって<b>URLをハードコードせず毎回コネクタ経由で取得する</b>ことが必須。また「署名付きURLを知っていれば誰でも一定時間閲覧できる」性質のため、秘匿図面ではURL転送リスクの評価が必要(公式セキュリティガイダンスは<span class="unconfirmed">未確認</span>)。</div>
+<p>その他の選択肢: 匿名アクセス可能な場所(公開Web/Azure Blob+SAS)への配置は秘匿図面には不適。「Anyoneリンク」のCopilot Studioチャット内での動作は<span class="unconfirmed">未確認</span>。Base64埋め込みはカードサイズ制限に当たりやすくサポート明記なし。</p>
+
+<h3>3-3. PDF図面・マニュアルのナレッジとしての扱い</h3>
+<ul>
+<li><b>画像・動画・実行ファイルはアップロード文書として使用不可</b>。「<b>画像はPDFに埋め込まれている場合のみサポート</b>」</li>
+<li>PDF埋め込み画像は「注釈付き(annotated)画像」としてサポート = <b>画像のalt-text(代替テキスト)がインデックスされ、そこから回答できる</b>。alt-textに詳細な説明を書くほど良い。アイコンは非対応</li>
+<li>Dataverse取り込み(Upload files &gt; SharePoint)ではPDF等一部文書タイプで<b>画像内テキスト(text within images)のサポート</b>がFAQに記載(OCR的抽出)</li>
+<li><b>図面のピクセル内容を視覚的に理解(マルチモーダル解析)してインデックスする機能はない</b></li>
+<li>日本語コミュニティ検証: テキスト・表は成功、<b>図の空間関係や組織図の階層読み取りは失敗</b>、ベクタ系CAD図面はOCRが効く場合に直接アップロードで改善</li>
+<li>会話中にユーザーが画像を添付してその場で分析させる「image input」は別機能として存在(ナレッジとは別物)</li>
+</ul>
+
+<h3>3-4. 引用(citations)の仕組みと制御</h3>
+<h4>仕組み(公式)</h4>
+<ul>
+<li>回答は使用ナレッジソースへの<b>インテキスト引用</b>付きで生成。「Allow ungrounded responses」をオフにすると<b>引用を含む回答だけが返される</b>(引用が付かなかった回答はブロック)</li>
+<li>引用を安定させる公式推奨: ①インストラクションに「すべての記述に出典の引用を必ず含める」と書く ②引用を壊す指示(出典省略・JSONのみ出力等)を避ける ③custom dataには<code>ContentLocation</code>(URL)と<code>Title</code>を含める</li>
+<li>チャネル差: Teamsは1回答あたり<b>最大20引用</b>、引用タイトル約80文字・スニペット約480文字に切り詰め</li>
+</ul>
+<h4>順序・優先度の制御(直接制御は不可 → 間接制御4手段)</h4>
+<ol>
+<li><b>generative answersノードの「Search only selected sources」</b>: そのノードは選択ソースのみ検索(エージェントレベルのソースは検索されない)。ただし<b>Microsoft公式回答では、エージェントレベルにSharePointナレッジがあると「完全隔離ではなく検索の優先付け」であり、未選択ソースが引用されるケースが仕様</b>とされている。厳密な隔離が必要なら「エージェントレベルからソースを外す」「エージェントを分ける」「データを変数で明示注入する」のいずれか</li>
+<li><b>ナレッジソースのdescription</b>: 生成オーケストレーションのソース選択判断材料(25ソース超では内部GPTがフィルタ)。詳細に書くほど狙ったソースが選ばれやすい</li>
+<li><b>Official source指定</b>: 検証済みソースをマークでき権威ソース使用の表示が付くが、<b>生成オーケストレーション非互換(クラシックのみ)</b></li>
+<li><b>SharePointソースの検索フィルタ</b>(Title/Author/Modified on等)+Web検索・一般知識オフで、絞ったソースで答えられない場合は「no response」に</li>
+</ol>
+<h4>ページレベル引用と図番号運用</h4>
+<ul>
+<li><b>Upload files経由のPDFはページレベル引用に対応</b>: 引用クリックで該当ページを開いた状態でPDFが表示される(PDF以外はドキュメントレベルにフォールバック)→ 図番号・ページ番号運用と相性が良い</li>
+<li>回答を変数に受けてAdaptive Cardで自前表示すると<b>引用は自動付与されない</b>。Teamsで出すには <code>Save LLM response = Complete</code> にし、コードエディタで <code>SendActivity</code> に <code>citationEntities: =Topic.Answer.Text.CitationSources</code> を指定(公式YAMLサンプルあり)</li>
+</ul>
+
+<h3>3-5. ドキュメント構造化ベストプラクティス(公式ガイダンス)</h3>
+<ul>
+<li>各記事・章の<b>冒頭にサマリー</b>を置く(正しいセクションが引用されやすくなる)</li>
+<li><b>H1/H2/H3の見出し階層を一貫使用</b>(誤セクション引用の防止)</li>
+<li>密な段落や複雑な表より<b>リスト形式</b>(表は最小限・シンプルに)</li>
+<li><b>リッチなメタデータ</b>(文書種別・所有者・地域・レビュー日等)を管理メタデータ+検索スキーマにマップ</li>
+<li>バージョニング・保持ポリシー・重複排除で「唯一の正」を維持(current/archived/supersededをメタデータで明示)</li>
+<li>図はPDFに埋め込み、<b>alt-textに「図3-2 室外機冷媒配管系統図: ○○と○○を接続し…」のように図番号+内容説明を記載</b>(alt-textが検索対象になる公式仕様を利用)。本文にも「図3-2(p.45)は…を示す」とテキストで明記(チャンクに乗る)</li>
+<li>ファイル名に非対応文字を含めない(回答不能の原因として公式FAQに記載)。命名パターンの公式推奨は<span class="unconfirmed">未確認</span></li>
+<li>チャンクサイズ・オーバーラップ等の内部仕様は非公開(公式記載は「チャンクに分割されベクトルインデックス化され、クエリ意図に最も合致するチャンクが返される」まで)</li>
+</ul>
+
+<h3>3-6. チャネル別 画像・カード対応表</h3>
+<div class="tablewrap"><table>
+<tr><th>機能</th><th>Teams</th><th>M365 Copilot / Copilot Chat</th><th>Web Chat(既定)</th></tr>
+<tr><td>Adaptive Card</td><td>○(スキーマ1.5まで)</td><td>○(<b>画像表示はAdaptive Card経由のみ可</b>)</td><td>○(1.6可・Action.Execute不可)</td></tr>
+<tr><td>Imageメッセージ</td><td>○</td><td><b>×(ContentFiltered)</b></td><td>○</td></tr>
+<tr><td>Basic card / 動画 / GIF</td><td>○</td><td><b>×</b></td><td>○</td></tr>
+<tr><td>引用</td><td>○(最大20件)</td><td>○(埋め込みURLは除去されることあり)</td><td>○</td></tr>
+<tr><td>中間カードの逐次表示</td><td>○</td><td>×(最後にまとめて表示)</td><td>—</td></tr>
+</table></div>
+
+<h3>3-7. 秘匿図面の権限・セキュリティ</h3>
+<ul>
+<li><b>SharePointコネクタ方式</b>: 呼び出しは<b>チャット中のユーザー本人の代理</b>で実行され、ユーザーがアクセス権を持つコンテンツのみ回答に使用(なければ「no response」)。最低Read権限。秘密度ラベル対応(パスワード保護は不可)。必要スコープ: <code>Sites.Read.All</code>/<code>Files.Read.All</code>(委任)。Restricted SharePoint Search有効時はブロック</li>
+<li><b>Upload files方式(Dataverse取り込み)</b>: コピーがDataverseに保存されるが、<b>クエリ時に毎回SharePoint側でライブ権限チェック</b>。ただし<b>秘密度ラベル(Confidential等)付き・暗号化ファイルはそもそも取り込めない</b> → 秘匿図面をラベル運用している場合はこの方式が使えない可能性大</li>
+<li>Teamsのグループチャット/チャネルではSharePoint等の認証必須ナレッジは使用不可(1:1のみ)</li>
+<li>エージェントの回答にはソースの最高秘密度ラベルが表示される。共有既定「特定のユーザー」・過共有監査・最小権限が公式推奨</li>
+</ul>
+
+<h3>3-8. 実装事例リンク</h3>
+<ul>
+<li>「マニュアルQ&amp;A+ナレッジ回答と連動した画像自動表示」を完全に実現した日本語事例は今回の調査では<span class="unconfirmed">発見できず(未確認)</span>。実現パターンは「トピックで図番号を聞き取り→コネクタでサムネイルURL取得→Adaptive Card表示」の組み合わせ</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第3章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-send-message" target="_blank" rel="noopener">Send a message | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/adaptive-cards-overview" target="_blank" rel="noopener">Adaptive Cards overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-boost-node" target="_blank" rel="noopener">Add a generative answers node | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio" target="_blank" rel="noopener">Knowledge sources summary | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload" target="_blank" rel="noopener">Upload files as a knowledge source | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data" target="_blank" rel="noopener">Unstructured data as a knowledge source | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstructured-data" target="_blank" rel="noopener">Add unstructured data as a knowledge source | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint" target="_blank" rel="noopener">Add SharePoint as a knowledge source | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams" target="_blank" rel="noopener">Connect and configure an agent for Teams and Microsoft 365 Copilot | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/employee-self-service/optimization-sharepoint" target="_blank" rel="noopener">Optimizing SharePoint content for Employee Self-Service agents | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/image-input-analysis" target="_blank" rel="noopener">ユーザーからのファイル入力を許可する(image input) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS Q&amp;A</span><a href="https://learn.microsoft.com/en-ca/answers/questions/5891127/how-to-get-images-to-be-returned-by-the-agent" target="_blank" rel="noopener">How to get images to be returned by the agent | Microsoft Q&amp;A</a></li>
+<li><span class="tag tag-ms">MS Q&amp;A</span><a href="https://learn.microsoft.com/en-us/answers/questions/5657491/generative-answers-node-search-only-selected-sourc" target="_blank" rel="noopener">"Search only selected sources" still uses unselected sources | Microsoft Q&amp;A</a></li>
+<li><span class="tag tag-ms">MS Q&amp;A</span><a href="https://learn.microsoft.com/en-gb/answers/questions/5764302/channel-inconsistency-adaptive-card-progress-updat" target="_blank" rel="noopener">Channel inconsistency: Adaptive Card progress updates | Microsoft Q&amp;A</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://medium.com/@mcoloradocorrea/include-images-in-your-copilot-studio-agents-messages-042c992f5426" target="_blank" rel="noopener">Include Images in your Copilot Studio Agent's messages | Medium</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://qiita.com/Isato-Hiyama/items/c507644c3eea9237fa44" target="_blank" rel="noopener">Copilot Studio で非構造化データはどこまでナレッジになるのか | Qiita</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://qiita.com/TND_AYN/items/99328245f5024b7831ff" target="_blank" rel="noopener">Copilot Studio × SharePointで社内ナレッジ活用 | Qiita</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://www.softbank.jp/biz/blog/cloud-technology/articles/202406/copilot-studio-2/" target="_blank" rel="noopener">Copilot Studio 使ってみた② -SharePoint篇- | ソフトバンク</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://www.softbank.jp/biz/blog/cloud-technology/articles/202505/copilotstudio-image/" target="_blank" rel="noopener">Copilot Studio の画像入力・画像分析 | ソフトバンク</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://ippu-biz.com/en/development/powerplatform/copilot-studio/knowledge-spo-document-library/" target="_blank" rel="noopener">How to Limit Copilot Studio Knowledge to Specific SharePoint Folders | ippu-biz</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://m365admin.handsontek.net/microsoft-copilot-studio-upgraded-support-adaptive-cards-copilot-studio/" target="_blank" rel="noopener">Upgraded support for Adaptive Cards(Message Center転載) | M365 Admin</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch4">
+<h2 class="chapt">第4章 Power Platform 仕様網羅</h2>
+
+<h3>4-1. ライセンス体系と日本円価格</h3>
+<div class="tablewrap"><table>
+<tr><th>プラン</th><th>単位</th><th>日本円価格(年払い換算・月額)</th><th>USD</th></tr>
+<tr><td>Power Apps Premium</td><td>ユーザー</td><td><b>¥2,998</b>(2,000ライセンス以上¥1,799)</td><td>$20($12)</td></tr>
+<tr><td>Power Apps per app</td><td>ユーザー×アプリ</td><td>¥778(公式価格ページでの直接表示は<span class="unconfirmed">要再確認</span>)</td><td>$5</td></tr>
+<tr><td>Power Automate Premium</td><td>ユーザー</td><td><b>¥2,248</b></td><td>—</td></tr>
+<tr><td>Power Automate Process</td><td>フロー/ボット</td><td><b>¥22,488</b></td><td>—</td></tr>
+<tr><td>Power Automate Hosted Process</td><td>ボット</td><td>¥32,233</td><td>—</td></tr>
+<tr><td>Dataverse Database容量アドオン</td><td>GB</td><td>¥5,997</td><td>$40</td></tr>
+<tr><td>Copilot Studioパック(25,000クレジット)</td><td>テナント</td><td>¥29,985</td><td>$200</td></tr>
+</table></div>
+<p>日本円は為替・契約形態(EA/CSP)で変動する参考値。<b>E3付属(seeded)の範囲</b>: 標準コネクタのみのアプリ/フロー無制限。<b>Premiumが必要になる境界</b>: ①Premiumコネクタ(Dataverse ※Teams用除く、SQL Server、Azure系ほぼ全て) ②カスタムコネクタ ③オンプレミスデータゲートウェイ ④モデル駆動型アプリ/Power Pages。<b>アプリ利用者全員がライセンス対象</b>(作成者だけでは不可)。<b>2025年4月1日からプレミアムライセンスチェックが強制執行</b>。</p>
+
+<h3>4-2. 要求制限(Power Platform Requests / 24時間あたり)</h3>
+<div class="tablewrap"><table>
+<tr><th>区分</th><th>正式上限</th><th>移行期間の緩和値(現在適用中)</th></tr>
+<tr><td>Power Apps/Automate Premium、D365 Enterprise</td><td>40,000/ユーザー</td><td>200,000/クラウドフロー</td></tr>
+<tr><td>per app、Pay-as-you-go、<b>M365付属(E3等)</b></td><td>6,000/ユーザー</td><td>10,000/クラウドフロー</td></tr>
+<tr><td>Process / per flow、Copilot Studio</td><td>250,000/ライセンス</td><td>500,000/ライセンス</td></tr>
+</table></div>
+<p>複数ライセンスは合算。ロールオーバーなし(24時間スライディングウィンドウ)。5分あたり上限100,000。移行期間終了はPPAC使用状況レポートGA後6か月(GA時期のETAなし=強制執行は未開始)。Microsoftは正式上限ベースの設計を推奨。デスクトップフロー実行はPPRを消費しない。</p>
+
+<h3>4-3. Power Automateの制限(2026-07-17更新版)</h3>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>値</th></tr>
+<tr><td>アクション数</td><td>500/フロー(超える場合は子フロー推奨)。ネスト深度8、Switchケース25、変数250</td></tr>
+<tr><td>実行時間上限</td><td><b>30日</b>(承認等の保留込み。30日でタイムアウト)。実行履歴保持30日</td></tr>
+<tr><td>トリガー間隔</td><td>最短60秒〜最長500日。90日間トリガーされないフローは停止対象(Premium所有者のフローは免除)</td></tr>
+<tr><td>Apply to each</td><td>Low 5,000 / その他 100,000件。並列度1-50(既定1)</td></tr>
+<tr><td>同時実行制御</td><td>OFFで無制限/ONで1-100(既定25)。待機キュー=並列度+10</td></tr>
+<tr><td>HTTP同期タイムアウト</td><td>120秒(非同期は最大30日)。メッセージサイズ100MB(チャンク時1GB)</td></tr>
+<tr><td>24時間スループット</td><td>Low 10k / Medium 200k / High 500k(移行期間値)。プロファイル: Low=Free・M365・per app / Medium=Premium・手動/子フロー / High=Process</td></tr>
+<tr><td>カスタムコネクタ</td><td>50個/ユーザー、500リクエスト/分/接続</td></tr>
+</table></div>
+<p>プラン別のトリガー頻度・月間実行数制限は撤廃済み(PPRとスループット制限に一本化)。</p>
+
+<h3>4-4. Power Appsの制限</h3>
+<ul>
+<li><b>委任(delegation)</b>: 非委任クエリはデータソースから先頭<b>500行</b>(既定)のみ取得。設定で最大<b>2,000行</b>。委任対応ソース: Dataverse、SharePoint、SQL Server、Salesforce</li>
+<li>委任可能(代表): Filter/Search/LookUp、比較演算子、StartsWith、Sort/SortByColumns、集計(バックエンド依存)。委任不可(代表): FirstN/Last、Concat、GroupBy、If、文字列操作関数 → 非委任部分が1つでもあるとクエリ全体が非委任化(青下線/黄色三角の警告)</li>
+<li>発信リクエストのタイムアウト180秒、リトライ4回</li>
+<li>Dataverseファイル列: 既定最大32MB、設定可能な最大128MB。メール/メモ添付の既定5MB(変更可)</li>
+<li>画面数のハード上限は公式制限ページに記載なし=<span class="unconfirmed">未確認</span>(パフォーマンス推奨のみ)</li>
+</ul>
+
+<h3>4-5. Dataverse容量モデル</h3>
+<ul>
+<li>3層: <b>Database</b>(リレーショナルデータ・インデックス)/<b>File</b>(添付・ファイル/画像列)/<b>Log</b>(監査・Elasticテーブル)</li>
+<li>既定環境に含まれる容量: <b>DB 3GB + File 3GB + Log 1GB</b>。テナント初回付与は従来 Premium系でDB 10GB/File 20GB/Log 2GB → <b>2025年12月4日のライセンスガイド改定で増量</b>(例: Premium系20GB、per app/Process/Copilot Studio系15GB。Learn未反映のため正確な全表はライセンスガイドPDFで<span class="unconfirmed">要確認</span>)</li>
+<li>ユーザーライセンス毎の加算: Power Apps Premium/Automate Premium=<b>+DB 250MB/+File 2GB</b>、per app=+50MB/+400MB、Process=+50MB/+200MB。M365(E3)ライセンスによる加算はなし</li>
+<li>DB余剰でLog/File超過はカバー可、File余剰はDB/Logをカバー不可。超過中は環境の新規作成/コピー/復元が不可</li>
+<li>Teams環境・Trial・Developer環境は容量カウント外。DBなし環境でも1環境1GB消費</li>
+</ul>
+
+<h3>4-6. コネクタ分類・環境・DLP・マネージド環境・ALM</h3>
+<ul>
+<li><b>コネクタ</b>: 標準(SharePoint/Teams/Outlook/Forms/Approvals等)/Premium(SQL Server、Azure系、D365等 ※2019年10月再分類)/カスタム。DLP文脈では仮想コネクタ(Copilot Studio統制用)と<b>MCPコネクタ(2026年新設)</b>も分類対象。全一覧は公式コネクタリファレンス参照</li>
+<li><b>環境の種類</b>: 既定(削除不可・全ライセンスユーザーがMaker・プロダクション非推奨)/本番(空きDB容量1GB以上で作成)/サンドボックス(コピー・リセット可)/試用(30日・1人1個)/開発者(1人3環境・共有不可)/Dataverse for Teams</li>
+<li><b>DLP</b>: Business/Non-business/Blockedの3グループ制。コネクタアクション単位の制御・エンドポイントフィルタリング対応。反映は通常1時間以内・最大24時間。後継強化として<b>ACP(Advanced Connector Policies)</b>が登場(仮想コネクタは対象外)</li>
+<li><b>マネージド環境</b>: 共有制限・週次利用インサイト・Pipelines・Solution checker強制・IPファイアウォール等。<b>利用には全ユーザーにスタンドアロンライセンスが必要</b>(M365 seededのみでは不可)</li>
+<li><b>ソリューション</b>: アンマネージド=開発用(ソース)、マネージド=展開用(直接編集不可・アンインストールでデータごと削除)。サイズ上限95MB。Update/Upgrade/Patchの3系統。単一パブリッシャー推奨</li>
+<li><b>Pipelines(ALM)</b>: ホスト環境+Deployment Pipeline Configurationアプリで開発→テスト→本番をワンクリック展開(健全なALMには最低4環境推奨)</li>
+</ul>
+
+<h3>4-7. 2025-2026年の重要変更</h3>
+<ul>
+<li><b>2025年4月1日</b>: プレミアムライセンスチェックの強制執行開始</li>
+<li><b>2025年12月4日</b>: Dataverse既定容量の大幅増量(ライセンスガイド12月版)</li>
+<li><b>2026年11月1日</b>: Power Automate Premium付属のAI Builder 5,000クレジット廃止(Learn FAQ明記)</li>
+<li>Processライセンスの柔軟化: 1フローへの複数スタック(+250k PPR/枚)、フローグループで1ライセンスを最大25フローに共有(排他)</li>
+<li>2026 release wave 1: ガバナンス強化(Copilotクレジット消費の粒度可視化・PAYG上限)、モデル駆動UI刷新、エージェント駆動アプリ等</li>
+<li>2026年4月: ソリューション対応テーブルのストレージ再分類(DB層→File層、合計不変)</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第4章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus" target="_blank" rel="noopener">Licensing overview for Microsoft Power Platform | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq" target="_blank" rel="noopener">Power Platform licensing FAQs | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-apps/pricing/" target="_blank" rel="noopener">Power Apps のライセンスと価格 | Microsoft(ja-jp)</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-automate/pricing/" target="_blank" rel="noopener">Power Automate の価格 | Microsoft(ja-jp)</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations" target="_blank" rel="noopener">Requests limits and allocations | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config" target="_blank" rel="noopener">Limits of automated, scheduled, and instant flows | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview" target="_blank" rel="noopener">Understand delegation in a canvas app | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config" target="_blank" rel="noopener">Power Apps system requirements and limits | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-fields" target="_blank" rel="noopener">Column data types in Microsoft Dataverse | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage" target="_blank" rel="noopener">Dataverse capacity-based storage details | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/whats-new-storage" target="_blank" rel="noopener">Dataverse capacity-based storage overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/connectors/connector-reference/connector-reference-standard-connectors" target="_blank" rel="noopener">Standard connectors 一覧 | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/connectors/connector-reference/connector-reference-premium-connectors" target="_blank" rel="noopener">Premium connectors 一覧 | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/environments-overview" target="_blank" rel="noopener">Power Platform environments overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention" target="_blank" rel="noopener">Data policies - Power Platform | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview" target="_blank" rel="noopener">Managed environments overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm" target="_blank" rel="noopener">Solution concepts with Power Platform | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/release-plan/2026wave1/" target="_blank" rel="noopener">2026 release wave 1 | Microsoft Learn</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://licensing.guide/december-2025-dataverse-default-capacity-changes-illustrated/" target="_blank" rel="noopener">December 2025 Dataverse Default Capacity Changes Illustrated | licensing.guide</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch5">
+<h2 class="chapt">第5章 Power Platform 高度開発(連携+単体)</h2>
+
+<h3>5-1. Copilot Studio × Power Apps(埋め込み・操作)</h3>
+<div class="box warn"><b>重要な現状変化(2026年)</b>: キャンバスアプリ組み込みの「Copilotコントロール(プレビュー)」は<b>2026年2月2日に非推奨化</b>され新規アプリに追加不可。後継は「Microsoft 365 Copilot in canvas apps」。</div>
+<p>現行の実用的な埋め込み手段は、Microsoft公式サンプルの<b>ChatControl PCFコンポーネント</b>:</p>
+<ol class="steps">
+<li>Copilot Studio SamplesのChatControl PCFをソリューションとして環境にインポート</li>
+<li>キャンバスアプリでコードコンポーネントとして挿入</li>
+<li>Entra IDアプリのクライアントID、テナントID、環境ID、エージェント(スキーマ名)を設定</li>
+<li>認証はEntra ID SSO構成を利用</li>
+</ol>
+<p>逆方向(エージェント→アプリ操作)は「Agent feed with Power Apps MCP Server」が2026年5月4日GA予定と公式ブログで告知。アプリUIをエージェントが直接操作する汎用手段の有無は<span class="unconfirmed">未確認</span>。</p>
+
+<h3>5-2. Power Apps 高度開発</h3>
+<h4>PCF(Power Apps Component Framework)</h4>
+<ol class="steps">
+<li>Power Platform CLIで <code>pac pcf init --namespace &lt;ns&gt; --name &lt;名前&gt; --template field(またはdataset) --run-npm-install</code></li>
+<li><code>index.ts</code> に <code>init</code> / <code>updateView</code> / <code>getOutputs</code> / <code>destroy</code> を実装</li>
+<li><code>npm run build</code> → <code>pac pcf push</code> でDataverse環境へ配置</li>
+<li>モデル駆動型はフォームのフィールド/ビューにバインド、キャンバスは「コードコンポーネントのインポート」で利用</li>
+</ol>
+<h4>Power Fx高度パターン</h4>
+<ul>
+<li><b>名前付き数式(Named Formulas)</b>: <code>App.Formulas</code>に定義。値は不変・遅延評価のため<code>App.OnStart</code>のグローバル変数より性能・保守性が良い</li>
+<li><b>ユーザー定義関数(UDF)</b>: 入出力の型を宣言して再利用関数を定義。レコード/テーブル型は<code>Type</code>関数・<code>RecordOf</code>で型を作成</li>
+</ul>
+<h4>オフライン(モバイル)</h4>
+<ul>
+<li><b>Dataverseベースのキャンバスアプリはオフラインファースト対応</b>: 設定 &gt; 一般 &gt;「オフラインで使用可能」ON → オフラインプロファイル選択(自動生成推奨)。データはデバイスのローカルキャッシュに保存され、通常のPower Fx式のまま同期をプラットフォームが処理</li>
+<li>SharePointなど非Dataverseソースは対象外(従来の<code>SaveData</code>/<code>LoadData</code>手動パターン)→ 現場点検アプリをオフライン必須にするならDataverse(=Premiumライセンス)が前提になる</li>
+</ul>
+<h4>モデル駆動型アプリのカスタマイズ</h4>
+<ul>
+<li>JavaScript適用の3領域: フォームスクリプト/コマンドバー(コマンドデザイナー: Power FxまたはJS)/Webリソース・IFRAME</li>
+<li><b>カスタムページ</b>(キャンバス技術)をモデル駆動型アプリに追加可: 「ページの追加 &gt; カスタムページ」。<code>Xrm.Navigation.navigateTo</code>でフルページ/ダイアログ/ペインとして開ける</li>
+</ul>
+
+<h3>5-3. Power Automate 高度開発</h3>
+<h4>子フロー</h4>
+<ol class="steps">
+<li><b>親・子ともソリューション内に作成</b>(必須)</li>
+<li>子フローのトリガーは「手動」「Power Apps」「HTTP要求」のいずれか</li>
+<li>子フローの最後に「Respond to a PowerApp or flow」を配置</li>
+<li>親フローで「Run a Child Flow」アクションを追加(親は子の完了を待機)</li>
+</ol>
+<h4>エラーハンドリング(Try-Catch-Finallyパターン)</h4>
+<ol class="steps">
+<li>「Scope」を追加し「Try」と改名、本処理を内包</li>
+<li>続けて別Scopeを「Catch」とし、「実行条件の構成(Configure run after)」で「<b>に失敗しました</b>」(必要なら「タイムアウト」「スキップ」も)をチェック</li>
+<li>Catch内に通知・ログ・補償処理。<code>result('Try')</code>式で失敗アクションの詳細を取得するのが定番</li>
+<li>Scope「Finally」を追加し、実行条件で成功/失敗/スキップ/タイムアウトすべてをチェック</li>
+<li>注意: 実行条件は直前アクションのみ評価。Catch末尾に「Terminate(失敗)」を置いて実行履歴上も失敗として記録するのが実務の定石(コミュニティ標準)</li>
+</ol>
+<h4>並列処理</h4>
+<ul>
+<li>「Apply to each」の設定 &gt; <b>コンカレンシー制御</b>ON → 並列度最大50</li>
+<li>並列時にループ内で「変数の設定」を使うと競合する → Composeや配列変数のAppendを使う</li>
+<li>トリガー側の並列度を「1」にすると多重起動を防ぎ直列化できる。50超はバッチ分割+子フローへのファンアウト(コミュニティ知見)</li>
+</ul>
+<h4>大量データ(ページネーション/バッチ)</h4>
+<ul>
+<li>SharePoint「Get items」は設定で<b>ページネーション</b>ON・しきい値最大100,000。「上限数(Top Count)」5000で1リクエストの取得件数を最大化</li>
+<li>5000件超はバッチ分割(100〜500件/バッチ)が推奨。大量書き込みは<code>$batch</code> REST API(HTTP要求)でまとめる手法が定番</li>
+</ul>
+<h4>承認フロー高度版</h4>
+<ul>
+<li><b>カスタム応答オプション</b>: 「承認/却下」以外の任意選択肢(差戻し/保留/条件付き承認)。「1つの応答を待機/全員の応答を待機」選択可</li>
+<li>承認の詳細欄はMarkdown対応(見出し・表・リンク)</li>
+<li>エスカレーション: 「承認を作成(v2)」+並列分岐で遅延→リマインド/委任。30日を超える案件は<b>ステートマシン型</b>(状態をリスト/Dataverseに持ちフローを分割)で構築</li>
+</ul>
+
+<h3>5-4. AI Builder(プロンプト/ドキュメント処理/クレジット)</h3>
+<ul>
+<li>旧「Create text with GPT(Azure OpenAIテキスト生成)」は非推奨。現行は<b>プロンプト(prompt builder)</b>に統合され、Power Apps/Automate/Copilot Studioから呼び出す</li>
+<li>クレジット消費は入力+出力トークン+使用モデルで決まる(正確なレートはPower Platform Licensing GuideのAI Builderレートカード参照=<span class="unconfirmed">数値は未確認</span>)。プロンプトビルダーでのテストは消費しないが、プロンプトの「プレビュー」は常に消費</li>
+<li><b>ドキュメント処理</b>: 事前構築済み(請求書処理等)+カスタムモデル(「固定テンプレート文書」「一般文書」「請求書」の3種 — 点検票のような定型帳票は固定テンプレートが該当)</li>
+<li>参照アーキテクチャ「ベンダー請求書処理の自動化」ではAIプロンプトでPDFからPO番号抽出/種別分類を行う構成が公式に提示</li>
+</ul>
+
+<h3>5-5. Dataverse 高度(セキュリティ・プロコード)</h3>
+<ul>
+<li><b>ロールベースセキュリティ</b>: テーブル特権(作成/読取/書込/削除/割当/共有/追加/追加先)×アクセスレベル。行アクセスは「全ロール合算+部署(Business Unit)+チーム+共有」の累積で決まる</li>
+<li><b>列レベルセキュリティ</b>: 対象列で有効化→列セキュリティプロファイルでRead/Create/Update制御(行アクセスとは独立)</li>
+<li><b>プラグイン</b>: .NETで<code>IPlugin</code>実装→Plug-in Registration Toolで登録し、Create/Update等のパイプラインに同期/非同期ステップを挿入</li>
+<li><b>Web API</b>: ODataベース。クエリ、CRUD、<code>$batch</code>、カスタムAPI(独自メッセージ)まで公式手順あり</li>
+</ul>
+
+<h3>5-6. フィールドサービス(空調メンテ類似)実践事例</h3>
+<ul>
+<li><b>Microsoft公式「検査(Inspection)パターン」</b>: 現場点検アプリの公式ガイダンスパターン。構造化された評価フォーム→一元化ストレージ→分析・アクション。写真添付・位置情報・オフラインを含む設計指針(空調設備点検報告アプリの設計雛形に該当)</li>
+<li>鉄道会社の車両点検報告アプリ事例(電話報告をPower Appsフォーム+自動通知に置換)、サントリー工場の設備点検デジタル記録の紹介記事あり</li>
+<li>点検報告(キャンバスアプリ)→作業指示(承認+Teams通知)→設備台帳(Dataverse/リスト)→帳票AI読取(AI Builder)を貫通する単一の公式統合事例は<span class="unconfirmed">未確認</span>(各要素の公式手順は上記のとおり)</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第5章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/add-ai-copilot" target="_blank" rel="noopener">Add a Copilot control to a canvas app (preview)(非推奨情報含む) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://microsoft.github.io/mcscatblog/posts/embed-copilot-studio-agents-canvas-apps/" target="_blank" rel="noopener">Embed Copilot Studio Agents in Canvas Apps with a PCF Control | Microsoft CAT Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/power-platform/blog/2026/04/15/making-business-apps-smarter-with-ai-copilot-and-agents-in-power-apps/" target="_blank" rel="noopener">Making apps smarter with Copilot and app skills in Power Apps | Power Platform Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/developer/component-framework/implementing-controls-using-typescript" target="_blank" rel="noopener">Create your first component (PCF) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/developer/component-framework/create-custom-controls-using-pcf" target="_blank" rel="noopener">Create and build a code component | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/power-fx/reference/object-app" target="_blank" rel="noopener">App object(Formulas/名前付き数式) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-type" target="_blank" rel="noopener">RecordOf and Type functions | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/mobile/canvas-mobile-offline-setup" target="_blank" rel="noopener">Set up mobile offline for canvas apps | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/model-driven-apps/client-scripting" target="_blank" rel="noopener">クライアント スクリプト(JavaScript) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-page-to-model-app" target="_blank" rel="noopener">モデル駆動型アプリにカスタムページを追加 | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform-release-plan/2019wave2/power-automate/call-child-flows" target="_blank" rel="noopener">Call Child Flows | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://devblogs.microsoft.com/ise/power-automate-error-handling/" target="_blank" rel="noopener">Streamlining Error Handling in Power Automate | Microsoft ISE Developer Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/guidance/working-with-get-items-and-get-files" target="_blank" rel="noopener">In-depth analysis into Get items and Get files | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-automate/approvals-howto" target="_blank" rel="noopener">Approvals how-to | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://www.microsoft.com/en-us/power-platform/blog/2019/03/11/introducing-custom-response-options-for-approvals/" target="_blank" rel="noopener">Custom Response Options for Approvals | Power Platform Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/ai-builder/credit-management" target="_blank" rel="noopener">Licensing and AI Builder credits | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/ai-builder/form-processing-model-overview" target="_blank" rel="noopener">Document processing model overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/architecture/reference-architectures/vendor-invoice-integration" target="_blank" rel="noopener">Automate vendor invoice processing(参照アーキテクチャ) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds" target="_blank" rel="noopener">Security concepts in Microsoft Dataverse | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/tutorial-write-plug-in" target="_blank" rel="noopener">Tutorial: Write and register a plug-in | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/perform-operations-web-api" target="_blank" rel="noopener">Perform operations using the Web API | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/ja-jp/power-apps/guidance/patterns/inspection-pattern" target="_blank" rel="noopener">Power Apps パターン: 検査(Inspection) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/power-platform/alm/set-up-pipelines" target="_blank" rel="noopener">Set up pipelines in Power Platform | Microsoft Learn</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://qiita.com/567000/items/ae207b3eea5a63879972" target="_blank" rel="noopener">PowerAutomate で Apply to each が遅い！ | Qiita</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://psc-smartwork.com/topics/2022/04/209.html" target="_blank" rel="noopener">鉄道会社「点検報告アプリ」事例 | PSC Smart Work</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://www.matthewdevaney.com/3-power-automate-error-handling-patterns-you-must-know/" target="_blank" rel="noopener">3 Power Automate Error-Handling Patterns | Matthew Devaney</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://www.matthewdevaney.com/get-over-5000-items-from-a-sharepoint-list-in-power-automate/" target="_blank" rel="noopener">Get Over 5000 Items From A SharePoint List | Matthew Devaney</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://tomriha.com/add-escalation-to-power-automate-approval-flow/" target="_blank" rel="noopener">Add escalation to Power Automate approval flow | Tom Riha</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch6">
+<h2 class="chapt">第6章 動画コンテンツ作成(教育動画・広告動画)</h2>
+
+<h3>6-1. Microsoft Clipchamp: E3包含版とPremiumの機能差</h3>
+<p><b>Clipchamp Standard は E3/E5/Business Standard/Premium 等に標準包含</b>(追加費用ゼロ・既定で有効)。Premiumは有償アドオン。</p>
+<div class="tablewrap"><table>
+<tr><th>項目</th><th>Standard(E3包含)</th><th>Premium(有償)</th></tr>
+<tr><td>エクスポート解像度</td><td>最大1080p・透かしなし</td><td>最大4K UHD</td></tr>
+<tr><td>ストック素材</td><td>無料ストックのみ</td><td>プレミアムのオーディオ/画像/動画ストック</td></tr>
+<tr><td>ブランドキット(ロゴ・フォント・カラー)</td><td>対象外</td><td>含む(work版Standardでの可否は媒体により記載が揺れており<span class="unconfirmed">実機確認推奨</span>)</td></tr>
+<tr><td>コンテンツバックアップ</td><td>対象外</td><td>含む</td></tr>
+</table></div>
+<ul>
+<li><b>AI機能</b>: 自動字幕(80以上の言語)/テキスト読み上げ(日本語含む400以上のAIボイス、ピッチ・話速調整可)/AI編集ツール群(work版での提供範囲は個人版と差があり<span class="unconfirmed">全機能の可否は未確認</span>)</li>
+<li><b>会社利用の要点</b>: プロジェクトは<b>OneDrive/SharePointのドキュメントライブラリにファイルとして保存</b>(=既存のDLP・共有権限・監査の枠組みに乗る)。管理者はライセンス管理でユーザー/グループ単位の有効・無効制御可。MCAS条件付きアクセスURL経由では動作しない。GCC未提供</li>
+<li>Premium価格: Microsoft価格リスト上のwork向けアドオン約$7/ユーザー/月という副次情報があるが、参照元ページが404のため<span class="unconfirmed">価格は未確認(ベンダー確認推奨)</span></li>
+</ul>
+
+<h3>6-2. Clipchampで教育動画(操作説明・研修)を作る手順</h3>
+<ol class="steps">
+<li>Clipchampを起動(M365ホーム→アプリ→Clipchamp、またはOneDrive/SharePointから新規動画プロジェクト)</li>
+<li><b>画面録画</b>: 「record &amp; create」タブ→「screen」または「screen and camera」で対象ウィンドウ/画面を録画(撮り直し無制限)</li>
+<li><b>ナレーション</b>: マイク録音、または<b>AIボイス</b>(「text to speech」で日本語ボイス選択→スクリプト貼り付け→話速/ピッチ調整→保存。声出し不要・修正が容易で研修動画向き)</li>
+<li><b>編集</b>: タイムラインでトリミング、テキスト/矢印/ズーム等の注釈、トランジション。テンプレートギャラリーから研修向けテンプレートの差し替えも可</li>
+<li><b>自動字幕</b>: プロパティパネルのcaptionsタブでON→自動生成→誤変換を修正</li>
+<li><b>エクスポート</b>: 1080p(Standard)でMP4出力→SharePointの研修ライブラリへ保存</li>
+</ol>
+
+<h3>6-3. PowerPoint録画(Recording Studio / Cameo)— E3のみで4K出力できる標準ルート</h3>
+<ol class="steps">
+<li>スライドと<b>ノート(=読み上げ原稿)</b>を準備</li>
+<li>リボンの<b>[記録(Record)]→[先頭から]</b>で録画スタジオを開く</li>
+<li><b>Cameo</b>: [記録]→[Cameo]でカメラ映像をスライド内に配置(サイズ・位置・形状・背景ぼかし調整可)</li>
+<li><b>テレプロンプタービュー</b>でカメラ目線のままノートを自動スクロール表示</li>
+<li>録画(一時停止/再開可、スライド単位で撮り直し可)</li>
+<li><b>[記録]→[ビデオにエクスポート]</b>または[ファイル]→[エクスポート]→[ビデオの作成]でMP4化。解像度は<b>Ultra HD(4K)</b>/Full HD(1080p)/HD(720p)/Standard(480p)から選択(既定1080p)</li>
+<li>注意: <b>MP4エクスポートはデスクトップ版のみ</b>(Web版PowerPoint不可)</li>
+</ol>
+<p>Clipchamp Standardが1080p上限のため、<b>追加費用ゼロで4K出力できる唯一の標準ルートがこのPowerPointエクスポート</b>。既存研修資産(スライド)の動画化に適します。</p>
+
+<h3>6-4. Microsoft Stream(on SharePoint)の録画・AI機能・社内配信</h3>
+<ul>
+<li><b>録画</b>: Streamブラウザークライアントで画面録画/カメラ録画(最長15分)。インク・テキスト・背景・フィルター追加可、OneDrive for Businessに保存</li>
+<li><b>トランスクリプト/字幕</b>: SharePointにアップした動画は自動文字起こし・クローズドキャプション生成(オーナーが編集可)</li>
+<li><b>チャプター</b>: 手動チャプター追加可。トリミング時はトランスクリプト/チャプターが自動追従</li>
+<li><b>Copilot in Stream</b>: トランスクリプトを基に動画の要約・質問応答・タイムスタンプ付きジャンプ。<b>M365 Copilotライセンスが必要</b>(貴社は全ユーザー割当済みのため利用可)</li>
+<li><b>配信</b>: OneDrive/SharePoint/Teamsに通常ファイルとして保存・共有。プレイヤーはコメント、カスタムサムネイル、視聴分析、再生速度変更に対応。SharePoint/Teams/Outlook/PowerPoint/Wordへ埋め込み可</li>
+</ul>
+
+<h3>6-5. M365 Copilotの動画生成機能の最新状況(2025-2026・変動中)</h3>
+<ul>
+<li><b>Copilot Create(Clipchampベース)</b>: M365 Copilotアプリの「Create」→「Create a video」で、プロンプト(+参考ファイル添付可)から短尺動画をAIが自動生成(スクリプト・素材・ナレーション込み)。「Edit with AI」でナレーション/BGM変更、本格編集はClipchampへ連携。<b>この機能は健在</b></li>
+<li><b>Sora 2統合(2025年11月・Ignite発表)→ 廃止(2026年6月)</b>: Copilot CreateのSora動画生成は2026年6月中旬から削除開始、6月下旬に完全廃止(既存生成動画は閲覧可)。「将来新しい動画作成機能を導入予定」とされるが詳細未発表。本日(2026-07-25)時点で後継が展開済みかは<span class="unconfirmed">未確認</span>(テナントのメッセージセンター確認を推奨)</li>
+<li><b>動画リキャップ(video recap)</b>: M365 Copilotで動画の要約機能が提供</li>
+<li>参考: Clipchamp iOSアプリは2026年6月9日廃止(Web/デスクトップ集中)</li>
+</ul>
+
+<h3>6-6. Teams録画 + Clipchamp編集のワークフロー</h3>
+<ol class="steps">
+<li>Teams会議(研修・説明会)をレコーディング→OneDrive/SharePointに自動保存(トランスクリプト付き)</li>
+<li>録画ファイルを開き、プレイヤーのツールバーから<b>「エディターで開く(Open editor)」</b>→Clipchampに読み込み</li>
+<li>冒頭雑談・休憩のカット、テロップ・トランジション追加、必要ならAIボイスで補足ナレーション挿入</li>
+<li>1080pでエクスポート→SharePoint研修ライブラリへ(原本は保持し、編集はコピーに対して行い、権限を絞って共有)</li>
+<li>軽微な前後カットだけならStreamプレイヤーのトリム機能でも可(トリム後はトランスクリプト/チャプター自動調整)</li>
+</ol>
+
+<h3>6-7. 高クオリティ志向の比較(副次)と社内展開</h3>
+<div class="tablewrap"><table>
+<tr><th>ツール</th><th>得意領域</th><th>特徴</th></tr>
+<tr><td>Clipchamp</td><td>画面録画+タイムライン編集</td><td>追加費用ゼロ(E3)、データがテナント内(OneDrive/SharePoint)に留まる</td></tr>
+<tr><td>Canva Video</td><td>テンプレ主導の短尺・SNS/広告風</td><td>非編集者向け、シーンベース、Free/$15月〜</td></tr>
+<tr><td>Vyond</td><td>アニメキャラによる企業研修・コンプラ動画</td><td>HR/コンプラ向けテンプレ充実、法人価格帯</td></tr>
+</table></div>
+<h4>教育動画の社内展開(公式手順ベース)</h4>
+<ol class="steps">
+<li><b>保管</b>: 全社アクセス可能なSharePointサイトのドキュメントライブラリに、モジュール別フォルダー+一貫した命名規則で配置</li>
+<li><b>視聴体験</b>: Streamプレイヤーの自動トランスクリプト+手動チャプターで「必要箇所へジャンプ」。M365 Copilotライセンスで視聴者は動画に質問・要約が可能</li>
+<li><b>ポータル化</b>: SharePointページにビデオWebパーツ/プレイリストで研修ページを構成し、Teamsタブに掲示。視聴分析でエンゲージメント確認</li>
+<li><b>Viva Learning連携</b>: 管理画面でSharePointを学習コンテンツソースとして構成→「Learning App Content Repository」リストにフォルダーURLを登録→<b>約24時間以内</b>にTeams内Viva Learningで検索・受講可能に(無償シード版とプレミアムの機能差詳細は<span class="unconfirmed">未確認</span>)</li>
+<li><b>権限</b>: 研修ライブラリは閲覧専用で全社共有、編集権限は研修管理者に限定。原本と公開版を分離</li>
+</ol>
+
+<ul class="src"><span class="srctitle">ソース(第6章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/topic/what-clipchamp-products-are-there-and-what-s-their-cost-e0e28eb8-cca3-445c-aefb-ed0dd0bbfa1f" target="_blank" rel="noopener">What Clipchamp products are there and what's their cost? | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/clipchamp/how-to-access-microsoft-clipchamp-with-your-work-or-school-account" target="_blank" rel="noopener">How to access Microsoft Clipchamp with your work or school account | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/clipchamp/how-to-enable-or-disable-the-clipchamp-video-editor-for-users-in-your-organization" target="_blank" rel="noopener">How to enable or disable the Clipchamp video editor | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://clipchamp.com/en/pricing/" target="_blank" rel="noopener">Clipchamp Pricing | Clipchamp公式</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/clipchamp/how-to-use-the-text-to-speech-feature" target="_blank" rel="noopener">How to use the text to speech feature | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://clipchamp.com/en/blog/clipchamps-auto-captioning-feature/" target="_blank" rel="noopener">How to use autocaptions in Clipchamp | Clipchamp Blog</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/office/record-a-slide-show-with-narration-and-slide-timings-0b9502c6-5f6c-40ae-b1e7-e47d8741161c" target="_blank" rel="noopener">Record a slide show with narration and slide timings | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/office/presenting-with-cameo-83abdb2e-948a-47d0-932d-86815ae1317a" target="_blank" rel="noopener">Presenting with cameo | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/office/learn-more-about-stream-on-sharepoint-cf4c10c8-5ed3-4229-9e2a-60d31b31575d" target="_blank" rel="noopener">Learn more about Stream (on SharePoint) | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-gb/office/record-your-screen-or-create-a-new-video-with-microsoft-stream-e98d8791-2b82-4dc7-889a-959724e3cbad" target="_blank" rel="noopener">Record your screen or create a new video with Microsoft Stream | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-gb/office/using-manual-chapters-with-videos-on-stream-on-sharepoint-8bbf61eb-c00b-42b5-a514-cce2e45eb6ea" target="_blank" rel="noopener">Using manual chapters with videos on Stream | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://techcommunity.microsoft.com/blog/streamblog/introducing-copilot-in-microsoft-stream/3929109" target="_blank" rel="noopener">Introducing Copilot in Microsoft Stream | Microsoft Community Hub</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/create-a-video-with-the-microsoft-365-copilot-app" target="_blank" rel="noopener">Create a video with the Microsoft 365 Copilot app | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-openais-sora-2-in-microsoft-365-copilot/4469721" target="_blank" rel="noopener">Available today: OpenAI's Sora 2 in Microsoft 365 Copilot | Microsoft Community Hub</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://www.sfu.ca/information-systems/services/software/microsoft-365/microsoft-news/sora-retirement.html" target="_blank" rel="noopener">Changes to Video Creation in M365 Copilot(Sora廃止・Message Center転載) | SFU</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/how-video-recap-in-microsoft-365-copilot-works" target="_blank" rel="noopener">How video recap in Microsoft 365 Copilot works | Microsoft Support</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/viva/learning/configure-sharepoint-content-source" target="_blank" rel="noopener">Add SharePoint as a learning content source for Viva Learning | Microsoft Learn</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://teams.handsontek.net/2023/09/29/edit-microsoft-teams-meeting-recordings-clipchamp/" target="_blank" rel="noopener">Edit your Teams meeting recordings with Clipchamp | HANDS ON Teams</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://www.softwareadvice.com/video-making/clipchamp-profile/vs/vyond/" target="_blank" rel="noopener">Clipchamp vs Vyond Comparison | Software Advice</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch7">
+<h2 class="chapt">第7章 M365 Agents Toolkit 高度開発</h2>
+
+<h3>7-1. 概要(旧Teams Toolkitからの変遷)</h3>
+<ul>
+<li>2025年5月のBuildで「<b>Microsoft 365 Agents Toolkit(ATK)</b>」として再出発。M365 Copilot/Teams/Web/サードパーティチャネルで動くエージェントのスキャフォールディング・テスト・デプロイを提供</li>
+<li>提供形態: <b>VS Code拡張 / Visual Studio拡張 / CLI</b>(npm <code>@microsoft/m365agentstoolkit-cli</code>、コマンド名 <code>atk</code>: <code>atk new / provision / deploy / package / validate / publish / preview</code> 等。<code>atk new --capability declarative-agent</code> など)</li>
+<li><b>旧TeamsFx SDKは非推奨</b>(コミュニティサポート2026年9月まで)。新規はMicrosoft 365 Agents SDK(エージェント系)またはTeams SDKを使用</li>
+<li>GitHub: <code>OfficeDev/microsoft-365-agents-toolkit</code>(旧teams-toolkitの改称)</li>
+</ul>
+
+<h3>7-2. 宣言型エージェント(Declarative Agent)開発手順</h3>
+<p>M365 Copilotのオーケストレーター/モデル/UXをそのまま使い、instructions・knowledge・actionsを宣言してカスタマイズするタイプ。マニフェストスキーマ最新はv1.7(1.8参照のリンクもあり公開状況は<span class="unconfirmed">未確認</span>)。</p>
+<ol class="steps">
+<li>VS Codeで「Microsoft 365 Agents Toolkit &gt; Create a New Agent/App」</li>
+<li>「Declarative Agent」を選択 → 「No Action」(基本形)を選択</li>
+<li>保存先フォルダーとアプリ名を入力</li>
+<li>「Lifecycle」ペインの <b>Provision</b> を実行(M365サインイン必須)</li>
+<li><a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">m365.cloud.microsoft/chat</a> を開き、会話ドロワーからエージェントを選択してテスト</li>
+</ol>
+<h4>主要ファイル(appPackage/配下)</h4>
+<div class="kv">
+<div>declarativeAgent.json</div><div>エージェント本体のマニフェスト。<code>instructions</code>(ファイル参照可)、<code>capabilities</code>配列、<code>conversation_starters</code>を定義</div>
+<div>instruction.txt</div><div>instructions本文。<code>$[file('...')]</code>形式で参照される(テンプレートにより.mdの場合あり=<span class="unconfirmed">ファイル名の揺れは未確認</span>)</div>
+<div>manifest.json</div><div>Teamsアプリと共通のM365アプリパッケージ用マニフェスト(エージェントは「アプリ」として同一パッケージ機構で配布)</div>
+<div>m365agents.yml</div><div>Provision/Deploy/Publish各ステージの自動化定義(CLIの<code>atk provision</code>等はこのYAMLを実行)</div>
+</div>
+<p><b>capabilities</b>: <code>GraphicArt</code>(画像生成)、<code>CodeInterpreter</code>、WebSearch(サイト指定可)、OneDriveAndSharePoint(URL/ID指定)、GraphConnectors、TeamsMessages、Email、People、Dataverse、Meetings等を<code>capabilities</code>配列に追記→Provision。</p>
+
+<h3>7-3. APIプラグイン(API plugin)開発手順</h3>
+<p><b>前提: プラグインは宣言型エージェント内の「アクション」としてのみサポート</b>(素のM365 Copilotでは有効化されない)。</p>
+<ol class="steps">
+<li>ATK「Create a New Agent/App」→「Declarative Agent」→「<b>Add an Action</b>」→「Start with an OpenAPI Description Document」</li>
+<li>OpenAPI仕様ファイル(JSON/YAML)を選択し、有効化する操作(operation)を選択</li>
+<li>プラグイン名を入力 → ATKが必要ファイルを生成</li>
+<li>Accountsペインで Sign in to Microsoft 365(「Custom App Upload Enabled」「Copilot Access Enabled」を確認)</li>
+<li><b>Provision</b> 実行。OAuth利用時はクライアントID/シークレットを入力(PKCE必須IdPなら<code>m365agents.yml</code>の<code>isPKCEEnabled: true</code>を有効化)</li>
+<li>TeamsのCopilotでエージェントを選び実プロンプトでテスト(初回はAllow/サインイン確認)</li>
+</ol>
+<ul>
+<li><b>認証</b>: None / <b>APIキー</b>(Teams開発者ポータル &gt; Tools &gt; API key registrationで登録、マニフェストは<code>ApiKeyPluginVault</code>+<code>reference_id</code>) / <b>OAuth 2.0・Entra ID SSO</b>(同ポータルでクライアント登録、<code>OAuthPluginVault</code>)。MCPプラグインはOAuth 2.0(DCR含む)またはEntra SSO</li>
+<li><b>Adaptive Cardレスポンステンプレート</b>: プラグイン応答の表示をリッチにする仕組み。(a)マニフェスト内の静的テンプレート (b)API応答で返す動的テンプレートの2方式。単一カラム推奨</li>
+<li>プラグインマニフェスト最新スキーマは2.4</li>
+</ul>
+
+<h3>7-4. カスタムエンジンエージェント(Custom Engine Agent)開発手順</h3>
+<ul>
+<li><b>Microsoft 365 Agents SDK</b>: M365 Copilot/Teams/自社アプリ/Web横断のフルスタック・マルチチャネルエージェント構築フレームワーク(実質Bot Framework後継)。C#/JavaScript/Python対応。Azure AI Foundry/Semantic Kernel/LangChain等と統合可・モデル非依存</li>
+<li><b>Teams AI Library v2(Teams SDK)</b>も選択肢(A2A・MCP対応、Teams中心シナリオ向け)</li>
+</ul>
+<ol class="steps">
+<li>ATKのテンプレートから作成 — 「Echo Agent / Empty Agent」(最小構成)または「Weather Agent」(Azure Foundry/OpenAI+Semantic Kernel/LangChain構成済み)。CLIは<code>atk new -c basic-custom-engine-agent</code>等</li>
+<li>ローカルで <b>Agents Playground</b> を使って実行・テスト(M365開発者アカウント・トンネリング・アプリ登録が不要。Adaptive Cards表示確認やモックのアクティビティトリガーのテスト可)</li>
+<li>Azureへのデプロイは「Deploy your agent to Azure manually」手順(Azure Bot Service関連)に従う</li>
+<li>Teams/M365 Copilotへは同じアプリパッケージ機構で展開(atk provision/deploy/publish)。Azure AI Foundry製エージェントをM365 Copilot/Teamsに公開するルートも公式化</li>
+</ol>
+
+<h3>7-5. 開発環境準備(個人テナントでの学習に直結)</h3>
+<ul>
+<li>環境の選択肢: ①M365 Developer Programサンドボックス(<b>現在の加入資格はVS Pro/Enterprise、ISV Success、対象パートナー等に限定</b>) ②Copilotライセンスありの本番環境 ③Copilotライセンスなしの通常サブスク(Copilot Chat向けに限定機能で開発可)</li>
+<li><b>サイドローディング有効化</b>: Teams管理センター &gt; Teams apps &gt; Setup policies &gt; Global で「Upload custom apps」をOn。ATKのAccountsペインで「Custom App Upload Enabled」「Copilot Access Enabled」を確認</li>
+<li><b>開発者モード</b>: Copilot Chatで <code>-developer on</code> と入力すると、オーケストレーターがどのナレッジ/プラグインを選択したかを確認できる(有償M365 Copilot体験内でのみ)</li>
+<li>組織データにグラウンディングするエージェントのテストには「Microsoft 365 Copilot Developerライセンス」が必要</li>
+</ul>
+
+<h3>7-6. Copilot Chat(無償)とM365 Copilot(有償)での機能マトリクス(公式・2026-07-09更新)</h3>
+<div class="tablewrap"><table>
+<tr><th>機能</th><th>Copilot Chat(従量課金なし)</th><th>Copilot Chat(従量課金あり)</th><th>M365 Copilot(有償)</th></tr>
+<tr><td>カスタムinstructions/カスタムアクション/コードインタープリター/画像生成/Web検索/MCP Apps</td><td>○</td><td>○</td><td>○</td></tr>
+<tr><td>Copilotコネクタ/SharePointデータ/埋め込みファイル/Dataverse</td><td>×</td><td>○(従量課金)</td><td>○</td></tr>
+<tr><td>Email/People/Teamsメッセージ/会議のナレッジ</td><td>×</td><td>×</td><td>○</td></tr>
+<tr><td>カスタムエンジンエージェント</td><td>○</td><td>○</td><td>○</td></tr>
+</table></div>
+<p>宣言型エージェントはM365 Copilotホストのため<b>ホスティング費用なし</b>。カスタムエンジンエージェントは外部ホスト(Azure等)の費用が別途(利用自体にCopilotライセンス不要)。</p>
+
+<h3>7-7. 公開・配布</h3>
+<ul>
+<li>配布マトリクス: サイドロード(個人利用)○ / 他ユーザーへの直接共有× / 組織カタログ提出○ / Marketplace提出○(Partner Center)</li>
+<li>組織内配布: 提出後、M365管理センターの Agents &gt; All agents &gt; Requests で管理者が承認 → Agent Storeに公開され「Just me / Entire organization / Specific users/groups」への割当が可能</li>
+<li>サイドロード/公開時のマニフェスト検証で<b>Responsible AI検証チェック</b>が実行される</li>
+</ul>
+
+<h3>7-8. Copilot Studioとの使い分け(公式見解・2026-05-08付)</h3>
+<div class="tablewrap"><table>
+<tr><th>ツール</th><th>アプローチ</th><th>推奨ユースケース</th></tr>
+<tr><td><b>Agents Toolkit</b></td><td>プロコード</td><td>コーディング環境・ソース管理・API直接統合のフルコントロールが必要な開発者</td></tr>
+<tr><td><b>Copilot Studio</b></td><td>ローコード</td><td>Power Platform統合を含むローコード。小規模(部門レベル)展開向けと明記</td></tr>
+<tr><td>Agent Builder</td><td>ノーコード</td><td>個人/グループ生産性エージェント</td></tr>
+<tr><td>SharePoint</td><td>ノーコード</td><td>特定サイト/ライブラリ範囲</td></tr>
+</table></div>
+<p>ATKのPros(公式): プロコードの柔軟性/任意APIのカスタムアクション/CI/CD/<b>新機能が最初に来る</b>/Agents Playgroundローカルテスト/最も高度なAdaptive Cards作成体験。Cons: Power Platformコネクタ非対応/UIなし(JSON手編集)/学習コスト高。Copilot StudioのCons(公式): API呼び出し・応答整形の微調整に制約/Adaptive Cardsはスキーマ1.6まで/機能ロールアウトが遅い。</p>
+
+<h3>7-9. TypeSpecによるエージェント定義</h3>
+<ul>
+<li><b>TypeSpec for Microsoft 365 Copilot</b>: JSONマニフェスト手書きの代替DSL。コンパイル時型チェックで宣言型エージェント+APIプラグインを定義。ATKのプロジェクト作成時に「Start with TypeSpec for Microsoft 365 Copilot」を選ぶルートが公式チュートリアル化(<code>main.tsp</code>を編集してProvision)</li>
+<li>主な構文: <code>@instructions("""...""")</code>、<code>@conversationStarter(#{title, text})</code>、<code>op xxx is AgentCapabilities.WebSearch&lt;Sites=[...]&gt;</code> / <code>OneDriveAndSharePoint&lt;ItemsByUrl=[...]&gt;</code> / <code>GraphicArt</code> / <code>CodeInterpreter</code> 等</li>
+<li>GA/プレビューの明確なステータスラベルは公式ページ上で確認できず<span class="unconfirmed">未確認</span></li>
+</ul>
+
+<h3>7-10. サンプル・教材</h3>
+<ul>
+<li>公式サンプル索引、Microsoft 365 Agents SDK本体(microsoft/Agents)、コミュニティサンプル(pnp/copilot-pro-dev-samples)、<b>Copilot Developer Camp</b>(宣言型/カスタムエンジン/プラグイン/コネクタのハンズオンラボ一式)</li>
+<li>注意: Ignite 2025以降、Work IQ(従量課金)、Agent 365、Microsoft 365 E7(Frontier Suite)が拡張スタックに登場</li>
+</ul>
+
+<ul class="src"><span class="srctitle">ソース(第7章)</span>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit Overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/microsoft-365-agents-toolkit-cli" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit CLI | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://github.com/OfficeDev/microsoft-365-agents-toolkit" target="_blank" rel="noopener">OfficeDev/microsoft-365-agents-toolkit | GitHub</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents" target="_blank" rel="noopener">Create declarative agents using Agents Toolkit | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents-add-skills" target="_blank" rel="noopener">Add capabilities and custom actions to a declarative agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.7" target="_blank" rel="noopener">Declarative agent schema 1.7 | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-api-plugins-existing-api" target="_blank" rel="noopener">Build API plugins from an existing API | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api-plugin-authentication" target="_blank" rel="noopener">Configure Authentication for plugins | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api-plugin-adaptive-cards" target="_blank" rel="noopener">Adaptive Card response templates for API plugins | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/m365-agents-sdk" target="_blank" rel="noopener">Build custom engine agents with Microsoft 365 Agents SDK | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk" target="_blank" rel="noopener">Create and Deploy a Custom Engine Agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites" target="_blank" rel="noopener">Set Up Your Development Environment(機能×ライセンス表) | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/debug-your-agents-playground" target="_blank" rel="noopener">Debug bot using Agents Playground | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/debugging-agents-vscode" target="_blank" rel="noopener">Test and debug agents by using developer mode | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/cost-considerations" target="_blank" rel="noopener">Licensing and Cost Considerations for Copilot Extensibility | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/overview" target="_blank" rel="noopener">Microsoft 365 Copilot Pay-as-You-Go Service Overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish" target="_blank" rel="noopener">Publish Agents for Microsoft 365 Copilot | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-agent-store" target="_blank" rel="noopener">Agent Store in Microsoft 365 Copilot | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-tool-comparison" target="_blank" rel="noopener">Choose the Right Tool to Build a Declarative Agent | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-typespec" target="_blank" rel="noopener">TypeSpec for Microsoft 365 Copilot overview | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents-typespec" target="_blank" rel="noopener">Create declarative agents using Agents Toolkit and TypeSpec | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/samples" target="_blank" rel="noopener">Microsoft 365 Copilot extensibility samples | Microsoft Learn</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://github.com/microsoft/agents" target="_blank" rel="noopener">microsoft/Agents(Agents SDK本体) | GitHub</a></li>
+<li><span class="tag tag-ms">MS公式</span><a href="https://microsoft.github.io/copilot-camp/" target="_blank" rel="noopener">Copilot Developer Camp(ハンズオンラボ) | microsoft.github.io</a></li>
+<li><span class="tag tag-sub">副次</span><a href="https://github.com/pnp/copilot-pro-dev-samples" target="_blank" rel="noopener">pnp/copilot-pro-dev-samples | GitHub</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://qiita.com/dsol_kitayama/items/e68241dfe7d249beb364" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit &amp; SDK で作る、業務に寄り添うAIエージェント | Qiita</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://zenn.dev/nomhiro/articles/ms365-agent-toolkit-poc" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit ~入門~ | Zenn</a></li>
+<li><span class="tag tag-jp">日本語</span><a href="https://zenn.dev/headwaters/articles/a97b3a3e221b04" target="_blank" rel="noopener">VS Code + Agent Toolkitで宣言エージェントを作成する方法 | Zenn</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch8">
+<h2 class="chapt">第8章 利用者特性への設計マッピング(せっかち・正確性重視・回答のこだわり)</h2>
+<p>「開発が複雑になっても良いので使いたくなるものを作る」という目的に対し、本調査で確認できた機能を利用者特性ごとに対応付けます(各機能の詳細と根拠は参照章のソース参照)。</p>
+<div class="tablewrap"><table>
+<tr><th>利用者特性</th><th>対応する実装手段(確認済みの機能)</th><th>参照</th></tr>
+<tr><td rowspan="4"><b>せっかち</b><br>(待たせない・すぐ本題)</td><td>プライマリモデルは「General」タグ(高速・低コスト)を基本にし、Deep reasoningは「reason」キーワードで必要ステップのみに限定(複数ステップに使うと応答が大幅に遅くなると公式明記)</td><td>1-7 / 2-1</td></tr>
+<tr><td>エージェントフローは100秒制限内へ最適化(クエリ・返却データ量削減)。M365 Copilotチャネルは中間カードの逐次表示ができず最後にまとめて表示されるため、長時間処理はフロー側の非同期応答(2026年5月追加)を検討</td><td>2-3 / 3-6</td></tr>
+<tr><td>プロアクティブスロットフィリング(一度の発話で複数入力を同時充填し質問をスキップ)と会話スターター/サジェストプロンプトで入力の手数を減らす</td><td>2-2 / 2-8</td></tr>
+<tr><td>Tenant graph grounding semantic searchは精度向上と引き換えに若干の遅延増と公式記載 → 体感速度と精度のトレードオフをテストで確認</td><td>2-4</td></tr>
+<tr><td rowspan="4"><b>正確性を求める</b><br>(間違いを許さない)</td><td>「Allow ungrounded responses」をOFF(引用付き回答のみ許可)+インストラクションに「すべての記述に出典の引用を必ず含める」を明記(公式推奨の組み合わせ)</td><td>2-4 / 3-4</td></tr>
+<tr><td>Web検索・一般知識をOFFにして閉域回答を徹底(指定ナレッジで見つからなければ「no response」)</td><td>2-4</td></tr>
+<tr><td>Upload files経由のPDFはページレベル引用に対応(引用クリックで該当ページが開く)→ 図番号・ページ番号の検証が容易</td><td>3-4</td></tr>
+<tr><td>エージェント評価(2026年3月GA・マルチターンテスト・REST API自動化)で回答品質を継続測定。分析ページの「Generated answer rate and quality」で改善サイクル</td><td>1-10 / 2-4</td></tr>
+<tr><td rowspan="3"><b>回答のこだわり</b><br>(見た目・形式の要求)</td><td>Adaptive Card(スキーマ1.5)で図面画像+図番号+出典+原本リンクを定型表示(M365 Copilotチャネルで画像を出す唯一の手段)</td><td>3-1 / 3-2</td></tr>
+<tr><td>インストラクションの「Constraints/Response format/Guidance」3部構成で応答形式を固定。<code>/</code>参照でツール・変数を正確に指定</td><td>2-1</td></tr>
+<tr><td>カスタム表示時の引用は <code>citationEntities</code> のYAML指定で付与(Teams)。トピック出力を変数で返しオーケストレーターに文脈込みで合成させる</td><td>3-4 / 2-1</td></tr>
+</table></div>
+<div class="box note">本章は「調査で確認できた機能」を特性別に整理したものです。実際の応答速度・精度は個人テナントでの実測が前提になります(セッション消費・クォータは第1章参照)。</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="chap" id="ch9">
+<h2 class="chapt">第9章 未確認事項の一覧(要実機検証・要一次資料確認)</h2>
+<p>本調査で公式ソースから確認できなかった事項です。憶測を避けるため、判断が必要な場面では以下を先に検証してください。</p>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>項目</th><th>状況・確認先</th></tr>
+<tr><td>1</td><td>Copilot Creditsプリペイドパック・従量課金の日本円の詳細(learn上に記載なし)</td><td>Copilot Studio Licensing Guide / Copilot Credit Guide(PDF)最新版</td></tr>
+<tr><td>2</td><td>課金上の「セッション」の時間・ターン数による厳密な定義値</td><td>同上</td></tr>
+<tr><td>3</td><td>SharePointサムネイルURLの正確な有効期限(コミュニティ記事は約5時間)</td><td>実機検証</td></tr>
+<tr><td>4</td><td>ナレッジのチャンクサイズ・オーバーラップ等の内部仕様</td><td>非公開</td></tr>
+<tr><td>5</td><td>「Anyoneリンク」画像のCopilot Studioチャット内での表示可否</td><td>実機検証(秘匿図面ではポリシー上通常禁止)</td></tr>
+<tr><td>6</td><td>引用の表示順序を直接指定する機能(該当機能の記載なし=存在しないと判断)</td><td>—</td></tr>
+<tr><td>7</td><td>Adaptive Cards強化(カルーセル/チャート)の最新GA状況(Message Center転載情報のみ)</td><td>テナントのMessage Center</td></tr>
+<tr><td>8</td><td>エージェントフローの入出力データ型の正確な現行一覧(公式ページがリダイレクト)</td><td>実機検証+最新ドキュメント</td></tr>
+<tr><td>9</td><td>エージェントからPower AppsアプリのUIを直接操作する汎用手段の有無(Power Apps MCP ServerはGA予定情報のみ)</td><td>Power Platform Blog続報</td></tr>
+<tr><td>10</td><td>標準/Premiumコネクタ個別の網羅的分類(改定頻度が高い)</td><td>公式コネクタリファレンスで都度確認</td></tr>
+<tr><td>11</td><td>AI Builderクレジットの具体的レート数値</td><td>Power Platform Licensing Guide(PDF)のレートカード</td></tr>
+<tr><td>12</td><td>Dataverseテナント既定容量の2025年12月改定後の正確な全ライセンス別数値(Learn未反映)</td><td>Power Platform Licensing Guide(PDF)最新版</td></tr>
+<tr><td>13</td><td>Power Apps per appの日本円価格の公式価格ページでの直接表示</td><td>公式ja-jp価格ページ/リセラー</td></tr>
+<tr><td>14</td><td>Power Appsの画面数ハード上限(公式制限ページに記載なし)</td><td>—</td></tr>
+<tr><td>15</td><td>空調メンテ業(点検→作業指示→台帳)を貫通する単一の公式統合事例</td><td>要素別事例・検査パターンのみ確認</td></tr>
+<tr><td>16</td><td>Clipchamp work版StandardでのBrand Kit可否・work版AI機能の提供範囲</td><td>実機検証</td></tr>
+<tr><td>17</td><td>Clipchamp Premiumアドオンの正確な価格(参照元404)</td><td>リセラー/ベンダー確認</td></tr>
+<tr><td>18</td><td>Sora廃止(2026年6月)後の後継動画生成機能の展開状況</td><td>テナントのMessage Center</td></tr>
+<tr><td>19</td><td>宣言型エージェントのマニフェストスキーマ1.8の公開状況、instructionsファイル名の揺れ(.txt/.md)</td><td>最新ドキュメント/テンプレート実物</td></tr>
+<tr><td>20</td><td>TypeSpec for M365 CopilotのGA/プレビュー区分</td><td>M365 Developer Blog</td></tr>
+<tr><td>21</td><td>MCP「エージェントワークフローのステップとしてのツール呼び出し」GAの正確な日付(一次ソース)</td><td>テナントのMessage Center(MC転載では2026-07-15)</td></tr>
+<tr><td>22</td><td>マルチエージェント機能の機能別GA/プレビュー区分の網羅</td><td>What's new in Copilot Studio</td></tr>
+<tr><td>23</td><td>Deep reasoningの日本リージョン展開(現在は米国・EUのみ)</td><td>What's new in Copilot Studio</td></tr>
+</table></div>
+</section>
+
+<div class="box note">
+<b>学習の進め方(個人テナントで試す順序の例 — 本書の章構成に対応)</b><br>
+第2章の生成オーケストレーション+ナレッジ(2-1〜2-4)→ 第3章のAdaptive Card画像表示(3-1〜3-2)→ 第2章のエージェントフロー・MCP(2-3, 2-6)→ 第7章の宣言型エージェント(7-2)→ カスタムエンジンエージェント(7-4)の順に、各章の手順をそのまま実施できる構成にしています。
+</div>
+
+
+</div>
+<a class="top" href="#pagetop" title="先頭へ">↑</a>
+</body>
+</html>
